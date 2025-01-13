@@ -12,37 +12,41 @@ const Login = () => {
   });
 
   const loginAuth = () => {
-    setIsLoading(true);
-    let config = {
-      url: ApiUrl?.login,
-      method: "post",
-      body: {
-        email: inputValue?.email,
-        password: inputValue?.password,
-      },
-    };
-    // console.log("sadasdas", config);
-
-    APIRequest(
-      config,
-      (res) => {
-        // console.log("login", res);
-        if (!res?.error) {
-          setIsLoading(false);
-          sessionStorage.setItem("data", JSON.stringify(res?.token));
-          navigate("/app/dashboard");
-          toast.success(res?.message);
-        }
-      },
-      (err) => {
-        // console.log("errerrerrerr", err);
-        setIsLoading(false);
-        toast.error(err?.message);
-        // if (err?.error) {
-        // }
-      }
-    );
+    sessionStorage.setItem("data", JSON.stringify("token"));
+    navigate("/app/dashboard");
   };
+  // const loginAuth = () => {
+  //   setIsLoading(true);
+  //   let config = {
+  //     url: ApiUrl?.login,
+  //     method: "post",
+  //     body: {
+  //       email: inputValue?.email,
+  //       password: inputValue?.password,
+  //     },
+  //   };
+  //   // console.log("sadasdas", config);
+
+  //   APIRequest(
+  //     config,
+  //     (res) => {
+  //       // console.log("login", res);
+  //       if (!res?.error) {
+  //         setIsLoading(false);
+  //         sessionStorage.setItem("data", JSON.stringify(res?.token));
+  //         navigate("/app/dashboard");
+  //         toast.success(res?.message);
+  //       }
+  //     },
+  //     (err) => {
+  //       // console.log("errerrerrerr", err);
+  //       setIsLoading(false);
+  //       toast.error(err?.message);
+  //       // if (err?.error) {
+  //       // }
+  //     }
+  //   );
+  // };
 
   const SubmitHandler = (e) => {
     e.preventDefault();
@@ -59,11 +63,10 @@ const Login = () => {
     const { name, value } = e.target;
     // console.log("asdasdsa", e?.target?.name);
 
-    setInputValue(
-      {
-        ...inputValue,
-        [name]: value
-      });
+    setInputValue({
+      ...inputValue,
+      [name]: value,
+    });
   };
 
   return (
@@ -117,7 +120,7 @@ const Login = () => {
                   </button>
                 </div>
                 <div className="forget">
-                  <Link to="/forgot-password" >Forgot Password?</Link>
+                  <Link to="/forgot-password">Forgot Password?</Link>
                 </div>
               </form>
             </div>
@@ -126,5 +129,5 @@ const Login = () => {
       </section>
     </>
   );
-}
+};
 export default Login;
