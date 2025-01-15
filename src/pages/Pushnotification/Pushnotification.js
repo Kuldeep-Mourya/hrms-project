@@ -1,191 +1,78 @@
-import React from 'react'
+import React, { useState } from 'react'
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
+import { MdDelete, MdEdit } from "react-icons/md";
+import { IoIosSearch } from 'react-icons/io';
 
 const Pushnotification = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+        const [totalPages, setTotalPages] = useState(1);
+      
+        const handlePageChange = (newPage) => {
+          if (newPage > 0 && newPage <= totalPages) {
+            setCurrentPage(newPage);
+          }
+        };
   return (
     <>
-
-<div className='head'>
-        <h1>Notification Management</h1>
-    </div>
-    <div className='container-5'>
-        <div className='table-info-5'>
-            <table>
-                <tr>
-                    <th>Sr.No</th>
-                    <th>Title</th>
-                    <th>Message</th>
-                    <th>Data Sent</th>
-                    <th>Action</th>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>                </tr>
-            </table>
+      <TitleChanger title="Push Notification Overview" />
+      <BreadCrumb pageTitle="Push Notification Overview " />
+      <div className="head">
+        <div className="input_info">
+          <IoIosSearch />
+          <input type="text" placeholder="Search" />
         </div>
-
-    </div>
-      
+      </div>
+      <div className="table_info">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr.No</th>
+              <th>Title</th>
+              <th>Message</th>
+              <th>Data Sent</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>khjgjhjh</td>
+              <td>khjgjhjh</td>
+              <td>khjgjhjh</td>
+              <td>
+                <div className="actions">
+                  <div className="edit">
+                    <MdDelete />
+                  </div>
+                  <div className="delete">
+                    <MdEdit />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="pagination">
+          <button
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      </div>
     </>
-  )
+  );
 }
 
 export default Pushnotification

@@ -1,7 +1,7 @@
 import axios from "axios";
 import ClearSession from "./ClearSession";
 
-export const BASEURL = "http://16.171.135.55:4000";
+export const BASEURL = "http://13.49.145.209:5000";
 
 const apiBaseUrl = `${BASEURL}/api/`;
 

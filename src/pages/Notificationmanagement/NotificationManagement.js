@@ -1,155 +1,69 @@
-import React from 'react'
+import React, { useState } from 'react'
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
+import { IoIosSearch } from 'react-icons/io';
 
 const NotificationManagement = () => {
+    const [currentPage, setCurrentPage] = useState(1);
+        const [totalPages, setTotalPages] = useState(1);
+      
+        const handlePageChange = (newPage) => {
+          if (newPage > 0 && newPage <= totalPages) {
+            setCurrentPage(newPage);
+          }
+        };
+
   return (
     <>
-    <div className='head'>
-        <h1>Notification Management</h1>
-    </div>
-    <div className='container-5'>
-        <div className='table-info-5'>
-            <table>
-                <tr>
-                    <th>Sr.No</th>
-                    <th>Title</th>
-                    <th>Message</th>
-                    <th>Data Sent</th>
-                    <th>Open Rate</th>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-                <tr>
-                    <td>00001</td>
-                    <td>Christine Brooks</td>
-                    <td>Eget venenatis ac hendrerit odio cursus  viverra amet....</td>
-                    <td>04 Sep 2019</td>
-                    <td>65%</td>
-                </tr>
-            </table>
+      <TitleChanger title="Notification Management" />
+      <BreadCrumb pageTitle="Notification Management " />
+      <div className="head">
+        <div className="input_info">
+          <IoIosSearch />
+          <input type="text" placeholder="Search" />
         </div>
-
-    </div>
-        
-      
+      </div>
+      <div className="table_info">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr.No</th>
+              <th>Title</th>
+              <th>Message</th>
+              <th>Date Sent</th>
+              <th>Open Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>khjgjhjh</td>
+              <td>khjgjhjh</td>
+              <td>khjgjhjh</td>
+              <td>khjgjhjh</td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="pagination">
+          <button
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      </div>
     </>
-  )
+  );
 }
 
 export default NotificationManagement

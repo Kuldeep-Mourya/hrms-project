@@ -10,43 +10,39 @@ const Login = () => {
     email: "",
     password: "",
   });
-
+  
   const loginAuth = () => {
-    sessionStorage.setItem("data", JSON.stringify("token"));
-    navigate("/app/dashboard");
-  };
-  // const loginAuth = () => {
-  //   setIsLoading(true);
-  //   let config = {
-  //     url: ApiUrl?.login,
-  //     method: "post",
-  //     body: {
-  //       email: inputValue?.email,
-  //       password: inputValue?.password,
-  //     },
-  //   };
-  //   // console.log("sadasdas", config);
+    setIsLoading(true);
+    let config = {
+      url: ApiUrl?.login,
+      method: "post",
+      body: {
+        email: inputValue?.email,
+        password: inputValue?.password,
+      },
+    };
+    // console.log("sadasdas", config);
 
-  //   APIRequest(
-  //     config,
-  //     (res) => {
-  //       // console.log("login", res);
-  //       if (!res?.error) {
-  //         setIsLoading(false);
-  //         sessionStorage.setItem("data", JSON.stringify(res?.token));
-  //         navigate("/app/dashboard");
-  //         toast.success(res?.message);
-  //       }
-  //     },
-  //     (err) => {
-  //       // console.log("errerrerrerr", err);
-  //       setIsLoading(false);
-  //       toast.error(err?.message);
-  //       // if (err?.error) {
-  //       // }
-  //     }
-  //   );
-  // };
+    APIRequest(
+      config,
+      (res) => {
+        // console.log("login", res);
+        if (!res?.error) {
+          setIsLoading(false);
+          sessionStorage.setItem("data", JSON.stringify(res?.token));
+          navigate("/app/dashboard");
+          toast.success(res?.message);
+        }
+      },
+      (err) => {
+        // console.log("errerrerrerr", err);
+        setIsLoading(false);
+        toast.error(err?.message);
+        // if (err?.error) {
+        // }
+      }
+    );
+  };
 
   const SubmitHandler = (e) => {
     e.preventDefault();

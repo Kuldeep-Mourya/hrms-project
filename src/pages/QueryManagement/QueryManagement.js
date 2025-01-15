@@ -1,19 +1,17 @@
 import React from 'react'
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
+import { IoIosSearch } from 'react-icons/io';
 import { MdOutlineEmail } from "react-icons/md";
 import { HiMiniArrowTopRightOnSquare } from "react-icons/hi2";
 import { ImBin } from "react-icons/im";
 import { MdDelete } from "react-icons/md";
 
-
-
-
-
 const QueryManagement = () => {
   return (
     <>
-      <div className="head">
-        <h1>Query Management</h1>
-      </div>
+      <TitleChanger title="Query Management" />
+      <BreadCrumb pageTitle="Query Management " />
       <div className="query">
         <div className="left-list">
           <div>

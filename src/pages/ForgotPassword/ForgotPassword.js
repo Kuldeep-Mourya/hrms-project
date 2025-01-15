@@ -39,7 +39,7 @@ const ForgotPassword = () => {
 
   const emailVerifyHandler = (e) => {
     e.preventDefault();
-    if (inputValue?.email === "") {
+    if (inputValue.email === "") {
       toast.error("Email field is required");
     } else {
       forgetPassword();
@@ -51,9 +51,9 @@ const ForgotPassword = () => {
     let config = {
       url: ApiUrl?.forgotPassword,
       method: "post",
-      body: JSON.stringify({ email: inputValue?.email }),
+      body: JSON.stringify({ email: inputValue.email }),
     };
-    // console.log("asdasd", config);
+     console.log("asdasd", config);
 
     APIRequest(
       config,
@@ -88,6 +88,7 @@ const ForgotPassword = () => {
       resetPasswordAuth();
     }
   };
+
   const resetPasswordAuth = () => {
     setIsLoading(true);
 
@@ -103,6 +104,7 @@ const ForgotPassword = () => {
       method: "post",
       body: JSON.stringify(resetInputValue),
     };
+
     console.log("resetInputValueresetInputValue", config);
 
     APIRequest(

@@ -1,162 +1,79 @@
-import React from 'react'
+import React, { useState } from 'react'
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
+import { MdDelete, MdEdit } from "react-icons/md";
+import { IoIosSearch } from 'react-icons/io';
 
 const VideoSubcategoryManagement = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+        const [totalPages, setTotalPages] = useState(1);
+      
+        const handlePageChange = (newPage) => {
+          if (newPage > 0 && newPage <= totalPages) {
+            setCurrentPage(newPage);
+          }
+        };
   return (
     <>
+      <TitleChanger title="Video Subcategory Management" />
+      <BreadCrumb pageTitle="Video Subcategory Management " />
       <div className="head">
-        <h1>Video SubCategory Management</h1>
-        <input type="text" placeholder="Search" />
+        <div className="input_info">
+          <IoIosSearch />
+          <input type="text" placeholder="Search" />
+        </div>
       </div>
-      <div className="container-2">
-        <div className="table-info-2">
-          <table>
-            <thead>
-              <tr>
-                <th>Sr No</th>
-                <th>SubCategory name</th>
-
-                <th>Thumbnail</th>
-
-                <th>Number of videos</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>0000001</td>
-                <td>09</td>
-
-                <td>
-                  <div className="cover-photo-2">
-                    <img
-                      src="/images/Screenshot 2024-10-18 180602 3.png"
-                      alt=""
-                    />
+      <div className="table_info">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr No</th>
+              <th>SubCategory name</th>
+              <th>Thumbnail</th>
+              <th>Number of videos</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>khjgjhjh</td>
+              <td>
+                <img
+                  src="/images/Screenshot 2024-10-18 180602 3.png"
+                  alt="student"
+                />
+              </td>
+              <td>khjgjhjh</td>
+              <td>
+                <div className="actions">
+                  <div className="edit">
+                    <MdDelete />
                   </div>
-                </td>
-
-                <td>04 </td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-              <tr>
-                <td>0000001</td>
-                <td> 448 </td>
-
-                <td className="cover-photo-2">
-                  <img
-                    src="/images/Screenshot 2024-10-18 180602 3.png"
-                    alt=""
-                  />
-                </td>
-
-                <td>04</td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-              <tr>
-                <td>0000001</td>
-                <td> 448 </td>
-
-                <td className="cover-photo-2">
-                  <img
-                    src="/images/Screenshot 2024-10-18 180602 3.png"
-                    alt=""
-                  />
-                </td>
-
-                <td>0019</td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-              <tr>
-                <td>0000001</td>
-                <td>0448 </td>
-
-                <td className="cover-photo-2">
-                  <img
-                    src="/images/Screenshot 2024-10-18 180602 3.png"
-                    alt=""
-                  />
-                </td>
-
-                <td>049</td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-              <tr>
-                <td>0000001</td>
-                <td>088 </td>
-
-                <td className="cover-photo-2">
-                  <img
-                    src="/images/Screenshot 2024-10-18 180602 3.png"
-                    alt=""
-                  />
-                </td>
-
-                <td>0019</td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-              <tr>
-                <td>0000001</td>
-                <td>0898 </td>
-
-                <td className="cover-photo-2">
-                  <img
-                    src="/images/Screenshot 2024-10-18 180602 3.png"
-                    alt=""
-                  />
-                </td>
-                <td>049</td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-              <tr>
-                <td>0000001</td>
-                <td>0848 </td>
-
-                <td className="cover-photo-2">
-                  <img
-                    src="/images/Screenshot 2024-10-18 180602 3.png"
-                    alt=""
-                  />
-                </td>
-                <td>04019</td>
-                {/* <td>lorem ipsum</td> */}
-
-                <td className="action-2">
-                  <button className="edit">✏️</button>
-                  <button className="delete">🗑️</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                  <div className="delete">
+                    <MdEdit />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="pagination">
+          <button
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
         </div>
       </div>
     </>

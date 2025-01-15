@@ -1,4 +1,6 @@
 import React from 'react'
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
 import { IoMdContacts } from "react-icons/io";
 import { FaBox } from "react-icons/fa";
 import { GoGraph } from "react-icons/go";
@@ -8,52 +10,55 @@ const Dashboard = () => {
   
   return (
     <>
-      <div className="dashboard">
-        <div className="heading">
-          <h1>Dashboard</h1>
-        </div>
-        <div className="card-content">
-          <div className="box1">
-            <div className="left-content">
-              <p>Total user</p>
+      <TitleChanger title="Dashboard " />
+      <BreadCrumb pageTitle="Dashboard " />
+      <div className="card_content">
+        <div className="box1">
+          <div className="top_content">
+            <div className="left_content">
+              <p>Total User</p>
               <h2>40,689</h2>
-              <p>8.5% up from lorem</p>
             </div>
-            <div className="right-content">
-              <IoMdContacts size={80} color="blue" />
-            </div>
+            <img src="/images/icon 1.png" alt="" height="90px" />
           </div>
-          <div className="box2">
-            <div className="left-content">
-              <p> Total Events</p>
-              <h2>10293</h2>
-              <p>8.5% up from lorem</p>
-            </div>
-            <div className="right-content">
-              <FaBox size={70} color="red" />
-            </div>
+          <div className='bottom_content'>
+            <p>8.5% up from lorem</p>
           </div>
         </div>
-        <div className="card-content">
-          <div className="box3">
-            <div className="left-content">
-              <p>Total E-Books</p>
-              <h2>89,000</h2>
-              <p>8.5% up from lorem</p>
+        <div className="box1">
+          <div className="top_content">
+            <div className="left_content">
+              <p>Total Event</p>
+              <h2>40,689</h2>
             </div>
-            <div className="right-content">
-              <GoGraph size={80} color="green" />
-            </div>
+            <img src="/images/icon 4.png" alt="" height="90px" />
           </div>
-          <div className="box4">
-            <div className="left-content">
+          <div className='bottom_content'>
+            <p>8.5% up from lorem</p>
+          </div>
+        </div>
+        <div className="box1">
+          <div className="top_content">
+            <div className="left_content">
+              <p>Total E-Book</p>
+              <h2>40,689</h2>
+            </div>
+            <img src="/images/icon 2.png" alt="" height="90px" />
+          </div>
+          <div className='bottom_content'>
+            <p>8.5% up from lorem</p>
+          </div>
+        </div>
+        <div className="box1">
+          <div className="top_content">
+            <div className="left_content">
               <p>Total Videos</p>
-              <h2>2040</h2>
-              <p>8.5% up from lorem</p>
+              <h2>40,689</h2>
             </div>
-            <div className="right-content">
-              <IoReload size={80} color="orange" />
-            </div>
+            <img src="/images/icon 3.png" alt="" height="90px" />
+          </div>
+          <div className='bottom_content'>
+            <p>8.5% up from lorem</p>
           </div>
         </div>
       </div>

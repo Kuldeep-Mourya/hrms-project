@@ -18,26 +18,27 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="nav-right">
-          <div className="nav-right-content">
-            <IoNotifications size={24} color="blue" />
-            <LuRectangleEllipsis size={24} color="red" />
-            <select name="cars" id="cars">
-              <option value="volvo">English</option>
-              <option value="saab">Hindi</option>
-              
-            </select>{" "}
-            <GiFemaleVampire size={24} color="purple" />
-            <div className="right-admin">
-            <select name="cars" id="cars">
-              <option value="volvo">Moni Roy</option>
-              <option value="saab">Hindi</option>
-              <option value="saab">Hindi</option>
-              <option value="saab">Hindi</option>
-              
-            </select>{" "}
-            </div>
-          </div>
+        <div className="nav-right-content">
+          <ul>
+            <li>
+              <IoNotifications size={24} color="blue" />
+            </li>
+            <li className="right-admin">
+              <select name="cars" id="cars">
+                <option value="volvo">English</option>
+                <option value="saab">Hindi</option>
+              </select>
+            </li>
+            <li>
+              <div className="profile">
+                <img src="/images/profile.jpg" alt="" />
+                <select name="cars" id="cars">
+                  <option value="volvo">Moni Roy</option>
+                  <option value="volvo">Setting</option>
+                </select>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </>
