@@ -352,7 +352,9 @@ margin-top: 10px;
 .dashboard {
   list-style: none;
   color: black;
+  margin-bottom: 27px;
 }
+
 
 .dashboard .dash_1 {
   display: flex;
