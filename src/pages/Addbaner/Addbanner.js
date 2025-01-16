@@ -1,68 +1,28 @@
-import React from 'react'
+import React, { useState } from "react";
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
 import { FaCamera } from "react-icons/fa";
 
-
 const Addbanner = () => {
+  const [preview, setPreview] = useState(null);
+
+    const handleFileChange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          setPreview(reader.result); // Set the preview URL
+        };
+        reader.readAsDataURL(file); // Read the file as a data URL
+      }
+    };
+
   return (
     <>
-      <h1>Add Banner</h1>
-      <div className="Add-Banner">
-        <div className="Add-banner-top">
-          <div className="input-name">
-            <label htmlFor="Add-banner-label">Title</label>
-            <input
-              id="Add-banner-label"
-              type="text"
-              placeholder="Enter event  title"
-            />
-          </div>
-          <div className="input-name">
-            <label htmlFor="Add-banner-label">CTA Text</label>
-            <input
-              id="Add-banner-label"
-              type="text"
-              placeholder="Enter CTA Text"
-            />
-          </div>
-        </div>
-        <div className="input-name-chacha">
-          <div className="input-name">
-            <label htmlFor="Add-banner-label">CTA Link</label>
-            <input
-              id="Add-banner-label"
-              type="text"
-              placeholder="Enter video Link"
-            />
-          </div>
-        </div>
-       <div className='kaif-img'>
-       <div className="photo-upload">
-          <div className="photo-upload-div">
-            <label htmlFor="photo" className="camera">
-              <FaCamera size={30} />
-            </label>
-            <input
-              type="file"
-              id="photo"
-              name="photo"
-              accept="image/*"
-              style={{ display: "none" }}
-              //  onChange={handleFileChange}
-            />
-          </div>
-          {/* {preview && (
-                   <img
-                     src={preview}
-                     alt="Preview"
-                     style={{
-                       width: "100px",
-                       height: "100px",
-                       objectFit: "cover",
-                       borderRadius: "8px",
-                     }}
-                   />
-                 )} */}
-        </div>
+    <TitleChanger title="Add Banner" />
+    <BreadCrumb pageTitle="Add Banner " />
+    <div className="add_event add_video_category">
+      <form>
         <div className="photo-upload">
           <div className="photo-upload-div">
             <label htmlFor="photo" className="camera">
@@ -74,28 +34,46 @@ const Addbanner = () => {
               name="photo"
               accept="image/*"
               style={{ display: "none" }}
-              //  onChange={handleFileChange}
+              onChange={handleFileChange}
             />
           </div>
-          {/* {preview && (
-                   <img
-                     src={preview}
-                     alt="Preview"
-                     style={{
-                       width: "100px",
-                       height: "100px",
-                       objectFit: "cover",
-                       borderRadius: "8px",
-                     }}
-                   />
-                 )} */}
+          {preview && (
+            <img
+              src={preview}
+              alt="Preview"
+              style={{
+                width: "100px",
+                height: "100px",
+                borderRadius: "8px",
+                position:"absolute",
+                left:"0"
+              }}
+            />
+          )}
         </div>
-       </div>
-       <div className='Add-banner-button'>
-        <button>Add Now</button>
-       </div>
-      </div>
-    </>
+        <div className="top_class">
+          <div className="title">
+            <label>Title</label>
+            <input type="text" placeholder="Enter event title" />
+          </div>
+          <div className="title">
+            <label>CTA Text</label>
+            <input type="text" placeholder="Enter CTA text" />
+          </div>
+        </div>
+        <div className="top_class">
+          <div className="title">
+            <label>CTA Link</label>
+            <input type="text" placeholder="Enter video link" />
+          </div>
+          <div className="title"></div>
+        </div>
+        <div className="btn-add-new">
+          <button>Add Now</button>
+        </div>
+      </form>
+    </div>
+  </>
   );
 }
 

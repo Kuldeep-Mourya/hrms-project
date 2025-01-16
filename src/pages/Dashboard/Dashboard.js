@@ -19,7 +19,7 @@ const Dashboard = () => {
               <p>Total User</p>
               <h2>40,689</h2>
             </div>
-            <img src="/images/icon 1.png" alt="" height="90px" />
+            <img src="/images/icon1.png" alt="" height="90px" />
           </div>
           <div className='bottom_content'>
             <p>8.5% up from lorem</p>
@@ -31,7 +31,7 @@ const Dashboard = () => {
               <p>Total Event</p>
               <h2>40,689</h2>
             </div>
-            <img src="/images/icon 4.png" alt="" height="90px" />
+            <img src="/images/icon4.png" alt="" height="90px" />
           </div>
           <div className='bottom_content'>
             <p>8.5% up from lorem</p>
@@ -43,7 +43,7 @@ const Dashboard = () => {
               <p>Total E-Book</p>
               <h2>40,689</h2>
             </div>
-            <img src="/images/icon 2.png" alt="" height="90px" />
+            <img src="/images/icon2.png" alt="" height="90px" />
           </div>
           <div className='bottom_content'>
             <p>8.5% up from lorem</p>
@@ -55,7 +55,7 @@ const Dashboard = () => {
               <p>Total Videos</p>
               <h2>40,689</h2>
             </div>
-            <img src="/images/icon 3.png" alt="" height="90px" />
+            <img src="/images/icon3.png" alt="" height="90px" />
           </div>
           <div className='bottom_content'>
             <p>8.5% up from lorem</p>

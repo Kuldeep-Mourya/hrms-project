@@ -733,102 +733,85 @@ align-items: center;
   margin-top: 5px;
 }
 
+.add_event .full_top_class {
+  margin-top: 20px;
+  display: flex;
+  width: 100%;
+}
+
+.add_event .full_top_class .title{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.add_event .full_top_class .title label{
+  color: grey;
+}
+
+.add_event .full_top_class input {
+  padding: 14px 10px ;
+  border-radius: 5px;
+  border: 1px solid rgb(217, 215, 215);
+  background-color: #F5F6FA;
+  outline: none;
+  margin-top: 5px;
+}
+
+.add_event .radio_top_class {
+  margin-top: 20px;
+  display: flex;
+  gap: 40px;
+  width: 100%;
+}
+
+.add_event .radio_top_class .title{
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+.add_event .radio_top_class .title label{
+  color: grey;
+}
+
+.add_event .radio_top_class .title .input{
+  color: grey;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add_event .radio_top_class .title .input input {
+  border-radius: 5px;
+  border: 1px solid rgb(217, 215, 215);
+  background-color: #F5F6FA;
+  outline: none;
+  transform: scale(1.5); 
+  margin-left: 4px;
+  cursor: pointer;
+}
+
 .add_event .btn-add-new {
   display: flex;
   justify-content: center;
   margin-top: 30px;
 }
+
 .add_event .btn-add-new button{
   border: none;
   padding: 12px 60px;
   background-color: #F6841A;
   color: white;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 /* //--------------------------------------Add-video-category------------------------------------------------------------------// */
 
-.Add-Video-Category {
-  margin: 40px;
-  margin-left: 120px;
-  padding: 30px;
-  /* border: 2px solid black; */
-  width: 1300px;
-  height: 600px;
-  gap: 50px;
-  padding-left: 200px;
-  display: flex;
-  flex-direction: column;
-
-}
-
-.Add-Video-Category .main-video {
-  display: flex;
-  gap: 50px;
-  padding-top: 80px;
-  /* justify-content: space-around; */
-}
-
-.Add-Video-Category .main-video .Add-Video-Category-left input {
-  height: 40px;
-  width: 320px;
-  padding-left: 10px;
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  border-radius: 5px;
-  background-color: #f5f6fa;
-  /* border: none; */
-}
-
-.Add-Video-Category .main-video .Add-Video-Category-right input {
-  height: 40px;
-  width: 320px;
-  padding-left: 10px;
-  margin-top: 10px;
-  border-radius: 5px;
-  background-color: #f5f6fa;
-
-
-  display: flex;
-  flex-direction: column;
-}
-
-.photo-upload-main1 {
-  display: flex;
-  flex-direction: column;
-
-
-}
-
-.photo-upload-main1 p {
-  color: #F6841A;
-  padding-top: 5px;
-
-}
-
-.photo-upload1 {
-  /* margin-top: -10px; */
-  width: 140px;
-  height: 100px;
-  background-color: rgb(217, 211, 211);
-  display: flex;
-  align-items: center;
-  border-radius: 4px;
-  justify-content: center;
-
-}
-
-.Add-new-event-button button {
-  background-color: #F6841A;
-  color: #f0f0f0;
-  width: 200px;
-  height: 40px;
-  border-radius: 5px;
-  /* padding-left: 40px; */
-  margin-left: 300px;
-  border: none;
-  font-size: 18px;
+.add_video_category{
+  height: 500px;
 }
 
 /* //--------------------------------------------------------Add-banner----------------------------------------------------------// */
@@ -948,29 +931,6 @@ align-items: center;
   color: #f3f9f9;
   border: none;
 }
-
-/* //------------------------------------------push-notification------------------------------------------------------// */
-
-
-
-.user-details {
-  padding: 30px;
-}
-
-.profile-card {
-  padding: 50px;
-  padding-left: 400px;
-}
-
-.profile-card img {
-  height: 150px;
-  width: 150px;
-  border-radius: 50%;
-}
-
-
-
-/* //-------------------------------------VideoSubcategoryManagement--------------------------------------------------------- */
 
 
 /* //----------------------------------------CreateNewNotification-------------------------------------------------------------/ */

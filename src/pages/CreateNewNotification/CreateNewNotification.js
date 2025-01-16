@@ -1,58 +1,97 @@
-import React from 'react'
+import React, { useState } from "react";
+import TitleChanger from '../../TitleChanger/TitleChanger';
+import BreadCrumb from '../../components/Breadcrumb/index';
+import { FaCamera } from "react-icons/fa";
 
 const CreateNewNotification = () => {
+    const [preview, setPreview] = useState(null);
+
+    const handleFileChange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          setPreview(reader.result); // Set the preview URL
+        };
+        reader.readAsDataURL(file); // Read the file as a data URL
+      }
+    };
+  
   return (
     <>
-      <h1>Create New Notification</h1>
-
-      <div className="CreateNewNotification">
-       <div className='title-main' >
-       <div className="CreateNew-Notification-title">
-          <h6>Title</h6>
-          <input type="text" placeholder="Enter event  title" />
-        </div>
-        <div className="Create-New-Notification-message">
-          <h6>Message</h6>
-          <input type="text" placeholder="Enter you short message" />
-        </div>
-       </div>
-
-        <div className="down-input">
-          <div className="left-input">
-            <h6>Call to action</h6>
-            <input type="text" placeholder="Add Button" />
+      <TitleChanger title="Create New Notification" />
+      <BreadCrumb pageTitle="Create New Notification " />
+      <div className="add_event">
+        <form>
+          <div className="full_top_class">
+            <div className="title">
+              <label>Title</label>
+              <input type="text" placeholder="Enter Event Title" />
+            </div>
           </div>
-          <div className="right-input">
-            <h6>Link</h6>
-            <input type="text" placeholder="Enter Link" />
+          <div className="top_class">
+            <div className="textarea_title">
+              <label>Describtion</label>
+              <textarea
+                type="text"
+                placeholder="Enter your describtion"
+                rows="4"
+              />
+            </div>
           </div>
-        </div>
-        <div className="CreateNewNotification-checkbox">
-          <div className='Send-now'>
-            <input type="checkbox" />
-            <h6 className='mb-0'>Send Now</h6>
+          <div className="top_class">
+            <div className="title">
+              <label>Call to Action</label>
+              <input type="text" placeholder="Add button" />
+            </div>
+            <div className="title">
+              <label>Link</label>
+              <input type="text" placeholder="Enter Link" />
+            </div>
           </div>
-          <div className='Schedule'>
-            <input type="checkbox" />
-            <h6 className='mb-0'>Schedule for later</h6>
+          <div className="radio_top_class">
+            <div className="title">
+              <label>Call to Action</label>
+              <div className="input">
+                <input
+                  type="radio"
+                  id="html"
+                  name="fav_language"
+                  value="HTML"
+                />
+                <span>Send Now</span>
+              </div>
+            </div>
+            <div className="title">
+              <label>Link</label>
+              <div className="input">
+                <input
+                  type="radio"
+                  id="html"
+                  name="fav_language"
+                  value="HTML"
+                />
+                <span>Send Now</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="down-input">
-          <div className="left-input">
-            <h6 >Date</h6>
-            <input type="text" placeholder="11-09-2019" />
+          <div className="top_class">
+            <div className="title">
+              <label>Date</label>
+              <input type="text" placeholder="01-01-1999" />
+            </div>
+            <div className="title">
+              <label>Time</label>
+              <input type="text" placeholder="2:00pm" />
+            </div>
           </div>
-          <div className="right-input">
-            <h6 >Time</h6>
-            <input type="text" placeholder="2:00 PM" />
-          </div>
-        </div>
-        <div className='CreateNewNotification-button'>
+          <div className="btn-add-new">
             <button>Push Notification</button>
-        </div>
+          </div>
+        </form>
       </div>
     </>
   );
-}
+};
 
 export default CreateNewNotification
