@@ -11,6 +11,10 @@ const Login = () => {
     password: "",
   });
   
+  // const loginAuth = () => {
+  //         sessionStorage.setItem("data", JSON.stringify("token"));
+  //         navigate("/app/dashboard");
+  // }
   const loginAuth = () => {
     setIsLoading(true);
     let config = {
