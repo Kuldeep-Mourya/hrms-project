@@ -12,6 +12,12 @@ export const ApiUrl = {
   login: `${apiBaseUrl}user/login`,
   forgotPassword: `${apiBaseUrl}user/forgot`,
   resetPassword: `${apiBaseUrl}user/reset`,
+
+  //Event
+  getEvent: `${apiBaseUrl}get/all/event`,
+  deleteEvent: `${apiBaseUrl}delete/event/admin`,
+  updateEvent: `${apiBaseUrl}update/event/admin`,
+
  
 };
 

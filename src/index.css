@@ -19,7 +19,6 @@
 .main_container {
   padding: 30px;
   background-color: #F5F6FA;
-  height: 100%;
 }
 
 .table_info {
@@ -63,9 +62,9 @@ th {
 }
 
 .table_info table td img {
-  width: 80px;
+  width: 100px;
   height: 80px;
-  border-radius: 50%;
+  border-radius: 20px;
 }
 
 .table_info table td label {
@@ -1068,4 +1067,67 @@ align-items: center;
 footer .head h6{
   font-size: 14px !important;
   width: max-content;
+}
+
+
+.slider_modal h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.slider_modal .name {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.slider_modal .name label {
+  font-weight: 500;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+}
+
+.slider_modal .name textarea,
+.slider_modal .name input {
+  border: 1px solid black;
+  outline: none;
+  border-radius: 3px;
+  padding: 8px;
+}
+
+.slider_modal .main_image {
+margin-top: 10px;}
+
+.slider_modal input[type="file"] {
+  display: none;
+}
+
+.slider_modal .custom-file-upload {
+  border: 1px solid black;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.slider_modal button {
+  width: max-content;
+  border-radius: 4px;
+  background-color: #d34a4a;
+  border: none;
+  outline: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider_modal .modal-action {
+  display: flex;
+  justify-content: end;
 }
