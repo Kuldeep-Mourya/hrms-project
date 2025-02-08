@@ -1,106 +1,169 @@
 import React from 'react'
-import { FaRegHeart } from 'react-icons/fa';
+import { FaHospitalUser, FaRegHeart, FaUserCog } from 'react-icons/fa';
 import { HiOutlineBars3 } from 'react-icons/hi2';
-import { IoMdClock } from 'react-icons/io';
-
+import { MdNotificationsActive, MdOutlineNotificationAdd, MdOutlineQueryStats, MdSpaceDashboard } from "react-icons/md";
+import { MdEventNote } from "react-icons/md";
+import { LuMessageSquarePlus } from "react-icons/lu";
+import { MdOutlineVideoLibrary } from "react-icons/md";
+import { FaPhotoVideo } from "react-icons/fa";
+import { RiVideoAddLine } from "react-icons/ri";
+import { PiVideoConferenceFill } from "react-icons/pi";
+import { TbLogout2, TbPhotoVideo } from "react-icons/tb";
+import { FaBookAtlas } from "react-icons/fa6";
+import { FaSwatchbook } from "react-icons/fa";
+import { MdOutlineCollectionsBookmark } from "react-icons/md";
+import { LuBookCopy } from "react-icons/lu";
+import { GiBookshelf } from "react-icons/gi";
+import { GiBookPile } from "react-icons/gi";
+import { RiBookShelfLine } from "react-icons/ri";
+import { MdOutlinePostAdd } from "react-icons/md";
+import { RiFunctionAddFill } from "react-icons/ri";
+import { BiSolidNotification } from 'react-icons/bi';
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 const SidebarRoute = [
   {
     path: "/app/dashboard",
-    icon: <IoMdClock size={28} />,
+    icon: <MdSpaceDashboard size={28} />,
     name: "Dashboard",
   },
   {
-    path: "/app/event",
-    icon: <FaRegHeart size={28} />,
-    name: "Event",
+    path: "/app/homevideo",
+    icon: <MdOutlineVideoLibrary size={28} />,
+    name: "Home Video",
   },
   {
-    path: "/app/add-new-event",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Add New Event",
+    name: "Video Management",
+    icon: <MdOutlineVideoLibrary size={28} />,
+    id: "video-management",
+    subItems: [
+      {
+        path: "/app/video-category-management",
+        icon: <FaRegHeart size={24} />,
+        name: "Video Category",
+      },
+      {
+        path: "/app/video-subcategory-management",
+        icon: <MdOutlineVideoLibrary size={24} />,
+        name: "Video Sub Category",
+      },
+      {
+        path: "/app/addvideo",
+        icon: <RiVideoAddLine size={24} />,
+        name: "Add Video",
+      },
+      {
+        path: "/app/video",
+        icon: <FaPhotoVideo size={24} />,
+        name: "Video",
+      },
+    ],
   },
   {
-    path: "/app/video-category-management",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Video Category Management",
+    name: "Event Management",
+    icon: <MdEventNote size={28} />,
+    id: "event-management",
+    subItems: [
+      {
+        path: "/app/add-new-event",
+        icon: <LuMessageSquarePlus size={24} />,
+        name: "Add Event",
+      },
+      {
+        path: "/app/event",
+        icon: <MdEventNote size={24} />,
+        name: "Event",
+      },
+    ],
   },
   {
-    path: "/app/video-subcategory-management",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Video Subcategory Management",
+    name: "E-Book Management",
+    icon: <FaSwatchbook size={28} />,
+    id: "ebook-management",
+    subItems: [
+      {
+        path: "/app/e-books-category-management",
+        icon: <MdOutlineCollectionsBookmark size={24} />,
+        name: "E-Book Category",
+      },
+      // {
+      //   path: "/app/ebook-subcategory-Management",
+      //   icon: <GiBookshelf size={24} />,
+      //   name: "E-Book Subcategory",
+      // },
+      {
+        path: "/app/add-e-book",
+        icon: <FaBookAtlas size={24} />,
+        name: "Add E-Book",
+      },
+      // {
+      //   path: "/app/ebook-management",
+      //   icon: <FaSwatchbook size={24} />,
+      //   name: "E-Book",
+      // },
+    ],
   },
   {
-    path: "/app/add-video-category",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Add Video Category",
-  },
-  {
-    path: "/app/ebook-management",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "E-book Management",
-  },
-  {
-    path: "/app/add-e-book",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Add E-book",
-  },
-  {
-    path: "/app/e-books-category-management",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "E-books Category Management",
-  },
-  {
-    path: "/app/add-e-books-category",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Add-E-books Category",
-  },
-  {
-    path: "/app/banner-management",
-    icon: <HiOutlineBars3 size={28} />,
     name: "Banner Management",
+    icon: <MdOutlinePostAdd size={28} />,
+    id: "banner-management",
+    subItems: [
+      {
+        path: "/app/add-banner",
+        icon: <MdOutlinePostAdd size={24} />,
+        name: "Add Banner",
+      },
+      {
+        path: "/app/banner-management",
+        icon: <RiFunctionAddFill size={24} />,
+        name: "Banner",
+      },
+    ],
   },
   {
-    path: "/app/add-banner",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Add Banner",
-  },
-  {
-    path: "/app/notification-management",
-    icon: <HiOutlineBars3 size={28} />,
     name: "Notification Management",
-  },
-  {
-    path: "/app/push-notification",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Push Notification",
-  },
-  {
-    path: "/app/create-new-notification",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "Create New Notification",
+    icon: <MdOutlineNotificationAdd size={28} />,
+    id: "notification-management",
+    subItems: [
+      {
+        path: "/app/create-new-notification",
+        icon: <MdOutlineNotificationAdd size={24} />,
+        name: "Create New Notification",
+      },
+      {
+        path: "/app/notification-management",
+        icon: <BiSolidNotification size={24} />,
+        name: "Notification",
+      },
+    ],
   },
   {
     path: "/app/query-Management",
-    icon: <HiOutlineBars3 size={28} />,
+    icon: <MdOutlineQueryStats size={28} />,
     name: "Query Management",
   },
   {
-    path: "/app/user-Management",
-    icon: <HiOutlineBars3 size={28} />,
     name: "User Management",
+    icon: <FaHospitalUser size={28} />,
+    id: "user-management",
+    subItems: [
+      // {
+      //   path: "/app/user-detail",
+      //   icon: <FaUserCog size={24} />,
+      //   name: "User Detail",
+      // },
+      {
+        path: "/app/user-Management",
+        icon: <FaHospitalUser size={24} />,
+        name: "Users",
+      },
+    ],
   },
-  {
-    path: "/app/user-detail",
-    icon: <HiOutlineBars3 size={28} />,
-    name: "User Detail",
-  },
- 
-
   {
     logout: true,
-    icon: <HiOutlineBars3 size={28} />,
+    icon: <TbLogout2 size={28} />,
     name: "Logout",
   },
 ];
 
 export default SidebarRoute;
+

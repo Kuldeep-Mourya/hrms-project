@@ -1,17 +1,7 @@
-// const Authenticated = () => {
-//   const token = JSON.parse(localStorage.getItem("token_tr"));
-//   console.log(token, "token checker")
-//   return token ? true : false;
-// }
 
-// export default Authenticated
-
-// import { Token } from "@mui/icons-material"
 import axios from "axios"
 
 const checkAuth = () => {
-    /*  Getting token value stored in localstorage, if token is not present we will open login page 
-        for all internal dashboard routes  */
     const TOKEN = sessionStorage.getItem("data")
     console.log("i am in auth ", TOKEN);
 

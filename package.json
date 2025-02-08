@@ -40,6 +40,7 @@
     ]
   },
   "devDependencies": {
+    "case-sensitive-paths-webpack-plugin": "^2.4.0",
     "react-router-dom": "^7.1.1"
   }
 }

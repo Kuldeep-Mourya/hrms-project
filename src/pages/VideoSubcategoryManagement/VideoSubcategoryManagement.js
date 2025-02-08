@@ -1,26 +1,205 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import TitleChanger from '../../TitleChanger/TitleChanger';
 import BreadCrumb from '../../components/Breadcrumb/index';
 import { MdDelete, MdEdit } from "react-icons/md";
 import { IoIosSearch } from 'react-icons/io';
+import { toast } from 'react-toastify';
+import { APIRequest, APIRequestWithFile, ApiUrl } from '../../utils/api';
+import { Box, Modal } from '@mui/material';
+import { IoIosAddCircleOutline } from "react-icons/io";
+import { Link } from "react-router-dom";
 
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 500,
+  bgcolor: "background.paper",
+  boxShadow: "none",
+  outline: "none",
+  border: "none",
+  p: 4,
+  overflow: "auto",
+  height: "85%",
+};
 const VideoSubcategoryManagement = () => {
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [id, setId] = useState("");
+  const [editData, setEditData] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const handleOpen = (data) => {
+    setOpen(true);
+    setFormData(data);
+  }
+  const handleClose = () => {
+    setOpen(false);
+    setEditData(null);
+  };
   const [currentPage, setCurrentPage] = useState(1);
-        const [totalPages, setTotalPages] = useState(1);
-      
-        const handlePageChange = (newPage) => {
-          if (newPage > 0 && newPage <= totalPages) {
-            setCurrentPage(newPage);
-          }
-        };
+  const [totalPages, setTotalPages] = useState(1);
+  const [imagePreview, setImagePreview] = useState(null);
+  const [data, setData] = useState([]);
+  const [formData, setFormData] = useState({
+    categoryName: "",
+    shortDescription: "",
+    uploadedfile: "",
+  });
+
+  const limit = 10;
+
+  const GetAllData = () => {
+    setIsLoading(true);
+    const config = {
+      url: ApiUrl?.getAllSubcategory,
+      method: "get",
+    };
+    APIRequest(
+      config,
+      (res) => {
+        if (!res?.error) {
+          setData(res?.data);
+          const totalCount = res?.count;
+          setTotalPages(Math.ceil(totalCount / limit));
+        } else {
+          toast.error(res?.message);
+        }
+        setIsLoading(false);
+      },
+      (err) => {
+        toast.error(err?.message);
+        setIsLoading(false);
+      }
+    );
+  };
+
+  const Delete = (id) => {
+    setIsLoading(true);
+    const config = {
+      url: `${ApiUrl?.deletesubcategory}?subCategoryId=${id}`,
+      method: "delete",
+    };
+
+    APIRequest(
+      config,
+      (res) => {
+        if (!res?.error) {
+          toast.success(res?.message);
+          GetAllData();
+        } else {
+          toast.error(res?.message);
+        }
+        setIsLoading(false);
+      },
+      (err) => {
+        toast.error(err?.message);
+        setIsLoading(false);
+      }
+    );
+  };
+
+
+  const handleEditOpen = (item) => {
+    setImagePreview(item.uploadedfile);
+    setOpen(true);
+    setId(item._id);
+    setEditData(item);
+    setFormData({
+      categoryName: item.categoryName,
+      shortDescription: item.shortDescription,
+      uploadedfile: item.uploadedfile,
+    });
+  };
+
+  const Update = (e) => {
+    e.preventDefault();
+
+    setIsLoading(true);
+    const config = {
+      url: `${ApiUrl?.updatecategory}?id=${id}`,
+      method: "PUT",
+      body: formData,
+    };
+
+    APIRequestWithFile(
+      config,
+      (res) => {
+
+        if (!res?.error) {
+          toast.success(res?.message);
+          GetAllData();
+          setOpen(false);
+        } else {
+
+          toast.error(res?.message);
+        }
+        setIsLoading(false);
+      },
+      (err) => {
+
+        setOpen(false);
+        GetAllData();
+        toast.error(err?.message);
+        setIsLoading(false);
+      }
+    );
+  };
+
+  const handlePageChange = (newPage) => {
+    if (newPage > 0 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+    }
+  };
+
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    setFormData({ ...formData, uploadedfile: file });
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
+  const filteredData = data.filter((category) =>
+    category.categoryName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    category.shortDescription.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  useEffect(() => {
+    GetAllData();
+  }, [currentPage]);
+  
+
   return (
     <>
-      <TitleChanger title="Video Subcategory Management" />
-      <BreadCrumb pageTitle="Video Subcategory Management " />
+      <TitleChanger title="Video SubCategory" />
+      <BreadCrumb pageTitle="Video SubCategory" />
       <div className="head">
+        <Link to="/app/add-video-subcategory">
+          <button className="add-button">
+            Add Sub Category
+          </button>
+        </Link>
         <div className="input_info">
           <IoIosSearch />
-          <input type="text" placeholder="Search" />
+          <input
+            type="text"
+            placeholder="Search"
+            value={searchQuery}
+            onChange={handleSearchChange}
+          />
         </div>
       </div>
       <div className="table_info">
@@ -28,35 +207,43 @@ const VideoSubcategoryManagement = () => {
           <thead>
             <tr>
               <th>Sr No</th>
-              <th>SubCategory name</th>
+              <th>Category name</th>
+              <th>Short Discription</th>
               <th>Thumbnail</th>
+              <th>Number of subcategories</th>
               <th>Number of videos</th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1</td>
-              <td>khjgjhjh</td>
-              <td>
-                <img
-                  src="/images/Screenshot 2024-10-18 180602 3.png"
-                  alt="student"
-                />
-              </td>
-              <td>khjgjhjh</td>
-              <td>
-                <div className="actions">
-                  <div className="edit">
-                    <MdDelete />
+            {filteredData?.map((category, index) => (
+              <tr key={category._id}>
+                <td>{index + 1}</td>
+                <td>{category.categoryName || "N/A"}</td>
+                <td>{category.shortDescription || "N/A"}</td>
+                <td>
+                  <img
+                    src={category.uploadedfile || "/images/default-thumbnail.png"}
+                    alt="thumbnail"
+                    style={{ width: "50px", height: "50px", objectFit: "cover" }}
+                  />
+                </td>
+                <td>{category.subcategoryCount || "0"}</td>
+                <td>{category.videoCount || "0"}</td>
+                <td>
+                  <div className="actions">
+                    <button className="edit" onClick={() => handleEditOpen(category)}>
+                      <MdEdit />
+                    </button>
+                    <button className="delete" onClick={() => Delete(category._id)}>
+                      <MdDelete />
+                    </button>
                   </div>
-                  <div className="delete">
-                    <MdEdit />
-                  </div>
-                </div>
-              </td>
-            </tr>
+                </td>
+              </tr>
+            ))}
           </tbody>
+
         </table>
         <div className="pagination">
           <button
@@ -76,6 +263,69 @@ const VideoSubcategoryManagement = () => {
           </button>
         </div>
       </div>
+
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box sx={style}>
+          <form onSubmit={Update} className="slider_modal">
+            <h1>Edit Category</h1>
+            <div className="name">
+              <label>Category Name</label>
+              <input
+                type="text"
+                name="categoryName"
+                value={formData?.categoryName}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div className="name">
+              <label>Category Description</label>
+              <input
+                type="text"
+                name="shortDescription"
+                value={formData?.shortDescription}
+                onChange={handleInputChange}
+              />
+            </div>
+            <div className="name">
+              <label>Image:</label>
+              <label
+                htmlFor="file-upload"
+                className="custom-file-upload"
+                style={{ width: "max-content", padding: "8px 6px" }}
+              >
+                Change File
+              </label>
+              <input
+                id="file-upload"
+                type="file"
+                name='uploadedfile'
+                onChange={handleImageChange}
+              />
+              {imagePreview && (
+                <div className="image_preview">
+                  <img
+                    src={imagePreview}
+                    alt="Selected Preview"
+                    style={{
+                      maxWidth: "100%",
+                      width: "100px",
+                      marginTop: "10px",
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? "Updating..." : "Update"}
+            </button>
+          </form>
+        </Box>
+      </Modal>
     </>
   );
 }

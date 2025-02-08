@@ -1,92 +1,124 @@
 import React, { useState } from "react";
 import TitleChanger from '../../TitleChanger/TitleChanger';
 import BreadCrumb from '../../components/Breadcrumb/index';
-import { FaCamera } from "react-icons/fa";
+import { toast } from 'react-toastify';
+import { APIRequestWithFile, ApiUrl } from '../../utils/api';
+import { useNavigate } from "react-router-dom";
 
 const CreateNewNotification = () => {
-    const [preview, setPreview] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
-    const handleFileChange = (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          setPreview(reader.result); // Set the preview URL
-        };
-        reader.readAsDataURL(file); // Read the file as a data URL
-      }
+  const [formData, setFormData] = useState({
+    title: "",
+    messgae: "",
+    calltoaction: "now",  // Default value for the dropdown
+    date: "",
+    time: "",
+  });
+
+  const Add = (e) => {
+    e.preventDefault();
+    if (!formData.title || !formData.description || !formData.call_to_action) {
+      toast.error("Please fill out all required fields.");
+      return;
+    }
+
+    setIsLoading(true);
+
+    const formDataToSend = new FormData();
+    formDataToSend.append("title", formData.title);
+    formDataToSend.append("message", formData.message);
+    formDataToSend.append("calltoaction", formData.calltoaction);
+    formDataToSend.append("date", formData.date);
+    formDataToSend.append("time", formData.time);
+
+    const config = {
+      url: `${ApiUrl?.addNotification}`,
+      method: "POST",
+      body: formDataToSend,
     };
-  
+
+    APIRequestWithFile(
+      config,
+      (res) => {
+        if (!res?.error) {
+          toast.success(res?.message);
+          navigate("/app/notification-management");
+        } else {
+          toast.error(res?.message);
+        }
+        setIsLoading(false);
+      },
+      (err) => {
+        toast.error(err?.message);
+        setIsLoading(false);
+      }
+    );
+  };
+
   return (
     <>
       <TitleChanger title="Create New Notification" />
       <BreadCrumb pageTitle="Create New Notification " />
       <div className="add_event">
-        <form>
+        <form onSubmit={Add}>
           <div className="full_top_class">
             <div className="title">
               <label>Title</label>
-              <input type="text" placeholder="Enter Event Title" />
+              <input
+                type="text"
+                placeholder="Enter Event Title"
+                value={formData.title}
+                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              />
             </div>
           </div>
           <div className="top_class">
             <div className="textarea_title">
-              <label>Describtion</label>
+              <label>Description</label>
               <textarea
-                type="text"
-                placeholder="Enter your describtion"
+                placeholder="Enter your description"
                 rows="4"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               />
             </div>
           </div>
           <div className="top_class">
             <div className="title">
               <label>Call to Action</label>
-              <input type="text" placeholder="Add button" />
-            </div>
-            <div className="title">
-              <label>Link</label>
-              <input type="text" placeholder="Enter Link" />
-            </div>
-          </div>
-          <div className="radio_top_class">
-            <div className="title">
-              <label>Call to Action</label>
-              <div className="input">
-                <input
-                  type="radio"
-                  id="html"
-                  name="fav_language"
-                  value="HTML"
-                />
-                <span>Send Now</span>
-              </div>
-            </div>
-            <div className="title">
-              <label>Link</label>
-              <div className="input">
-                <input
-                  type="radio"
-                  id="html"
-                  name="fav_language"
-                  value="HTML"
-                />
-                <span>Send Now</span>
-              </div>
+              <select
+                value={formData.calltoaction}
+                onChange={(e) => setFormData({ ...formData, calltoaction: e.target.value })}
+              >
+                <option value="now">Send Now</option>
+                <option value="after_some_time">Send After Some Time</option>
+              </select>
             </div>
           </div>
           <div className="top_class">
             <div className="title">
               <label>Date</label>
-              <input type="text" placeholder="01-01-1999" />
+              <input
+                type="date"
+                value={formData.date}
+                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+              />
             </div>
             <div className="title">
               <label>Time</label>
-              <input type="text" placeholder="2:00pm" />
+              <input
+                type="time"
+                value={formData.time}
+                onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+              />
             </div>
           </div>
           <div className="btn-add-new">
-            <button>Push Notification</button>
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? 'Pushing Notification...' : 'Push Notification'}
+            </button>
           </div>
         </form>
       </div>
@@ -94,4 +126,4 @@ const CreateNewNotification = () => {
   );
 };
 
-export default CreateNewNotification
+export default CreateNewNotification;

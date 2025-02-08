@@ -1,4 +1,4 @@
-import react from 'react'
+// import react from 'react'
 import Dashboard from "../pages/Dashboard/Dashboard";
 import Event from "../pages/Event/Event";
 import VideoCategoryManagement from "../pages/VideoCategoryManagement/VideoCategoryManagement";
@@ -8,15 +8,26 @@ import QueryManagement from "../pages/QueryManagement/QueryManagement";
 import UserManagement from "../pages/UserManagement/UserManagement";
 import AddNewEvent from "../pages/Add-New-Event/AddNewEvent";
 import Addvideocategory from "../pages/Addvideocategory/Addvideocategory";
+import Addvideosubcategory from '../pages/AddvideoSubcategory/Addvideosubcategory';
 import Addbanner from "../pages/Addbaner/Addbanner";
 import Addebook from "../pages/Addebook/Addebook";
 import Pushnotification from "../pages/Pushnotification/Pushnotification";
 import Userdetail from "../pages/Userdetail/Userdetail";
 import VideoSubcategoryManagement from "../pages/VideoSubcategoryManagement/VideoSubcategoryManagement";
+import Video from "../pages/Video/Video";
 import EBooksCategoryManagement from "../pages/EBooksCategoryManagement/EBooksCategoryManagement";
 import CreateNewNotification from "../pages/CreateNewNotification/CreateNewNotification";
 import AddEBooksCategory from "../pages/AddEBooksCategory/AddEBooksCategory";
 import BannerManagement from "../pages/BannerManagement/BannerManagement";
+import EbookSubCategoryManagement from "../pages/EbooksubcategoryManagement/EbooksubcategoryManagement";
+import AddVideo from "../pages/AddVideo/AddVideo";
+import AddEbookSubcategory from "../pages/AddEbookSubcategory/AddEbookSubcategory";
+import EbookSubSubCategoryManagement from "../pages/EbookSubSubCategoryManagement/EbookSubSubCategoryManagement";
+import AddEEbook from "../pages/AddEEbook/AddEEbook";
+import HomeVideo from "../pages/homevideo/HomeVideo";
+import AddHomeVideo from "../pages/homevideo/AddHomeVideo";
+
+
 
 const routes = [
   {
@@ -24,6 +35,23 @@ const routes = [
     component: Dashboard,
     service: true,
   },
+  {
+    path: "/HomeVideo",
+    component: HomeVideo,
+    service: true,
+  },
+  {
+    path: "/addhomevideo",
+    component: AddHomeVideo,
+    service: true,
+  },
+  
+  {
+    path: "/AddVideo",
+    component: AddVideo,
+    service: true,
+  },
+  
   {
     path: "/event",
     component: Event,
@@ -39,11 +67,7 @@ const routes = [
     component: BannerManagement,
     service: true,
   },
-  {
-    path: "/ebook-management",
-    component: EBookManagement,
-    service: true,
-  },
+  
   {
     path: "/notification-management",
     component: NotificationManagement,
@@ -69,14 +93,62 @@ const routes = [
     component: Addvideocategory,
     service: true,
   },
+  
+  {
+    path: "/add-video-subcategory",
+    component: Addvideosubcategory,
+    service: true,
+  },
+  {
+    path: "/video",
+    component: Video,
+    service: true,
+  },
+  {
+    path: "/Add-Ebook-Subcategory",
+    component: AddEbookSubcategory,
+    service: true,
+  },
+  {
+    path: "/Add-EEbook",
+    component: AddEEbook,
+    service: true,
+  },
+  {
+    path: "/ebook-subcategory-Management",
+    component: EbookSubCategoryManagement,
+    service: true,
+  },
+  {
+    path: "/ebook-management",
+    component: EBookManagement,
+    service: true,
+  },
+  {
+    path: "/ebook-sub-subcategory-management",
+    component: EbookSubSubCategoryManagement,
+    service: true,
+  },
   {
     path: "/add-banner",
     component: Addbanner,
     service: true,
   },
+  
+  {
+    path: "/e-books-category-management",
+    component: EBooksCategoryManagement,
+    service: true,
+  },
   {
     path: "/add-e-book",
     component: Addebook,
+    service: true,
+  }
+  ,
+  {
+    path: "/add-e-books-category",
+    component: AddEBooksCategory,
     service: true,
   },
   {
@@ -94,21 +166,12 @@ const routes = [
     component: VideoSubcategoryManagement,
     service: true,
   },
-  {
-    path: "/e-books-category-management",
-    component: EBooksCategoryManagement,
-    service: true,
-  },
+  
   {
     path: "/create-new-notification",
     component: CreateNewNotification,
     service: true,
-  },
-  {
-    path: "/add-e-books-category",
-    component: AddEBooksCategory,
-    service: true,
-  },
+  }
 ];
 
 export default routes;

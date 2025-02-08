@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { ApiUrl, APIRequest } from "../../utils/api";
+import { FaCommentDots } from "react-icons/fa";
 import { toast } from "react-toastify";
 
 const ForgotPassword = () => {
@@ -53,7 +54,7 @@ const ForgotPassword = () => {
       method: "post",
       body: JSON.stringify({ email: inputValue.email }),
     };
-     console.log("asdasd", config);
+    console.log("asdasd", config);
 
     APIRequest(
       config,
@@ -117,6 +118,7 @@ const ForgotPassword = () => {
           navigate("/dashboard");
           setIsLoading(false);
         } else {
+          setIsLoading(false);
           toast.error(res?.message);
         }
       },
@@ -206,6 +208,7 @@ const ForgotPassword = () => {
                 <div className="loginright-child2">
                   <div className="input">
                     <img src="/images/Group.png" alt="" />
+
                     <input
                       type="email"
                       name="email"
@@ -215,9 +218,10 @@ const ForgotPassword = () => {
                     />
                   </div>
                   <div className="input">
-                    <img src="/images/Vector.png" alt="" />
+                    {/* <img src="/images/Vector.png" alt="" /> */}
+                    <FaCommentDots />
                     <input
-                      type="text"
+                      type="number"
                       name="otp"
                       value={resetInputValue.otp}
                       onChange={changeInputHandler}

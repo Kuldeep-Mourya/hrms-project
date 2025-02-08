@@ -6,7 +6,8 @@ import { APIRequest, APIRequestWithFile, ApiUrl } from "../../utils/api";
 import { toast } from 'react-toastify';
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
-
+import { IoIosSearch } from 'react-icons/io';
+import { Link } from "react-router-dom";
 const style = {
   position: "absolute",
   top: "50%",
@@ -15,22 +16,23 @@ const style = {
   width: 500,
   bgcolor: "background.paper",
   boxShadow: "none",
-  outline:"none",
-  border:"none",
+  outline: "none",
+  border: "none",
   p: 4,
   overflow: "auto",
   height: "85%",
 };
 
 export default function Event() {
+
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [id, setId] = useState("");
   const [editData, setEditData] = useState(null);
-  const handleOpen = (data) =>{
+  const handleOpen = (data) => {
     setOpen(true);
     setFormData(data);
-  } 
+  }
   const handleClose = () => {
     setOpen(false);
     setEditData(null);
@@ -104,7 +106,7 @@ export default function Event() {
     e.preventDefault()
 
     setIsLoading(true);
-// console.log(formData,"asdfghjkl");
+    // console.log(formData,"asdfghjkl");
     const config = {
       url: `${ApiUrl?.updateEvent}?id=${id}`,
       method: "PUT",
@@ -112,8 +114,8 @@ export default function Event() {
     };
 
     // console.log(config,"configconfigconfig");
-    
-  
+
+
     APIRequestWithFile(
       config,
       (res) => {
@@ -134,22 +136,22 @@ export default function Event() {
   };
 
   const handleEditOpen = (item) => {
-    console.log(item,"itemitemitemitem");
-    
+    console.log(item, "itemitemitemitem");
+
     setImagePreview(item?.uploadedfile);
     setOpen(true);
     setId(item._id)
     setEditData(item);
     setFormData({
-      title: item?.title  ,
-      address: item?.address ,
-      date: item?.date ,
-      time: item?.time ,
+      title: item?.title,
+      address: item?.address,
+      date: item?.date,
+      time: item?.time,
       description: item?.description,
-      uploadedfile: item?.uploadedfile ,
+      uploadedfile: item?.uploadedfile,
     });
   };
-  
+
   const handlePageChange = (newPage) => {
     if (newPage > 0 && newPage <= totalPages) {
       setCurrentPage(newPage);
@@ -177,6 +179,22 @@ export default function Event() {
     <>
       <TitleChanger title="Event Management" />
       <BreadCrumb pageTitle="Event Management " />
+      <div className="head">
+      <Link to="/app/add-new-event">
+         <button className="add-button" >
+                           Add Event
+                        </button>
+                        </Link>
+     
+        <div className="input_info">
+          <IoIosSearch />
+          <input
+            type="text"
+            placeholder="Search"
+            
+          />
+        </div>
+      </div>
       <div className="table_info">
         <table>
           <thead>

@@ -1,22 +1,58 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react';
 import TitleChanger from '../../TitleChanger/TitleChanger';
 import BreadCrumb from '../../components/Breadcrumb/index';
 import { IoIosSearch } from 'react-icons/io';
-
+import { Link } from "react-router-dom";
+import { toast } from 'react-toastify';
+import { APIRequest, APIRequestWithFile, ApiUrl } from '../../utils/api';
+import { Box, Modal } from '@mui/material';
 const UserManagement = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [data, setData] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-        const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 10;
+  const GetAllData = () => {
+      setIsLoading(true);
+      const config = { url: ApiUrl?.getRegisterUser, method: "get" };
+      APIRequest(config, (res) => {
+        if (!res?.error) {
+          setData(res?.data);
+          const totalCount = res?.count;
+          setTotalPages(Math.ceil(totalCount / limit));
+        } else {
+          toast.error(res?.message);
+        }
+        setIsLoading(false);
+      }, (err) => {
+        toast.error(err?.message);
+        setIsLoading(false);
+      });
+    };
+
+    const filteredData = data.filter((category) =>
+      category.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      category.fullName.toLowerCase().includes(searchQuery.toLowerCase())
       
-        const handlePageChange = (newPage) => {
-          if (newPage > 0 && newPage <= totalPages) {
-            setCurrentPage(newPage);
-          }
-        };
+    );
+
+    useEffect(() => {
+        GetAllData();
+      }, [currentPage]);
+
+
+  const handlePageChange = (newPage) => {
+        if (newPage > 0 && newPage <= totalPages) {
+          setCurrentPage(newPage);
+        }
+      };   
   return (
     <>
-      <TitleChanger title="User Management" />
-      <BreadCrumb pageTitle="User Management " />
+      <TitleChanger title="Users" />
+      <BreadCrumb pageTitle="Users " />
       <div className="head">
+     
         <div className="input_info">
           <IoIosSearch />
           <input type="text" placeholder="Search" />
@@ -30,29 +66,28 @@ const UserManagement = () => {
               <th>NAME</th>
               <th>Email</th>
               <th>PHONE</th>
-              <th>TYPE</th>
-              <th>STATUS</th>
+              <th>Photo</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>
-                <img
-                  src="/images/Screenshot 2024-10-18 180602 3.png"
-                  alt="student"
-                />
-              </td>
-              <td>khjgjhjh</td>
-              <td>khjgjhjh</td>
-              <td>khjgjhjh</td>
-              <td>
-                <div className="Active-btn">
-                  <button>Active</button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
+           <tbody>
+                      {filteredData?.map((category, index) => (
+                        <tr key={category._id}>
+                          <td>{index + 1}</td>
+                          <td>{category.fullName || "N/A"}</td>
+                          <td>{category.email || "N/A"}</td>
+                          <td>{category.mobile || "N/A"}</td>
+                          <td>
+                            <img
+                              src={category.uploadedFile || "/images/default-thumbnail.png"}
+                              alt="thumbnail"
+                              style={{ width: "50px", height: "50px", objectFit: "cover" }}
+                            />
+                          </td>
+                         
+                          
+                        </tr>
+                      ))}
+                    </tbody>
         </table>
         <div className="pagination">
           <button
@@ -61,9 +96,7 @@ const UserManagement = () => {
           >
             Previous
           </button>
-          <span>
-            Page {currentPage} of {totalPages}
-          </span>
+          <span>Page {currentPage} of {totalPages}</span>
           <button
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}

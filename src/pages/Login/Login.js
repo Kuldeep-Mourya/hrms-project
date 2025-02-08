@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiUrl, APIRequest } from "../../utils/api";
 import { toast } from "react-toastify";
@@ -10,10 +10,10 @@ const Login = () => {
     email: "",
     password: "",
   });
-  
+
   // const loginAuth = () => {
   //         sessionStorage.setItem("data", JSON.stringify("token"));
-  //         navigate("/app/dashboard");
+  //         navigate("/app/ds");
   // }
   const loginAuth = () => {
     setIsLoading(true);

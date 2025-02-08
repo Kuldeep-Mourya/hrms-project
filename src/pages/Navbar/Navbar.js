@@ -18,7 +18,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="nav-right-content">
+        <div className="nav-right-content" style={{ cursor: "pointer" }}>
           <ul>
             <li>
               <IoNotifications size={24} color="blue" />

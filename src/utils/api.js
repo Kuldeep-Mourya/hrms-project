@@ -5,20 +5,90 @@ export const BASEURL = "http://13.49.145.209:5000";
 
 const apiBaseUrl = `${BASEURL}/api/`;
 
-const APIUserAdmin = `${apiBaseUrl}admin/`;
+//const APIUserAdmin = `${apiBaseUrl}admin/`;
 
 export const ApiUrl = {
   //Auth
   login: `${apiBaseUrl}user/login`,
   forgotPassword: `${apiBaseUrl}user/forgot`,
   resetPassword: `${apiBaseUrl}user/reset`,
+  getProile: `${apiBaseUrl}user/get/details`,
+
+  getRegisterUser: `${apiBaseUrl}user/get/all`,
+
+  getHomeUserCount: `${apiBaseUrl}user/count`,
+
+ // video Category
+  addcategory: `${apiBaseUrl}add/category/video/admin`,
+  getcategory: `${apiBaseUrl}get/video/category/admin`,
+  updatecategory: `${apiBaseUrl}update/video/category/admin`,
+  deletecategory: `${apiBaseUrl}delete/video/category/admin`,
+
+  // video Sub Category
+  addsubcategory: `${apiBaseUrl}add/sub/category/video/admin`,
+  getAllSubcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
+  getsubAllcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
+  getsubcategory: `${apiBaseUrl}get/all/video/associated/sub/category/admin`,
+  updatesubcategory: `${apiBaseUrl}update/video/sub/category/admin`,
+  deletesubcategory: `${apiBaseUrl}delete/video/sub/category/admin`,
+
+  // video
+  addVideo: `${apiBaseUrl}post/add/video/admin`,
+  getVideo: `${apiBaseUrl}get/all/video/admin`,
+  updateVideo: `${apiBaseUrl}update/video/admin`,
+  DeleteVideo: `${apiBaseUrl}delete/video/admin`,
 
   //Event
+  addEvent: `${apiBaseUrl}event/admin`,
   getEvent: `${apiBaseUrl}get/all/event`,
   deleteEvent: `${apiBaseUrl}delete/event/admin`,
   updateEvent: `${apiBaseUrl}update/event/admin`,
 
- 
+  //E-book-Category
+  addBookCategory: `${apiBaseUrl}add/book/category/admin`,
+  getBookCategory: `${apiBaseUrl}get/all/book/category/admin`,
+  deleteBookCategory: `${apiBaseUrl}delete/category/book/admin`,
+  updateBookCategory: `${apiBaseUrl}update/book/category/admin`,
+
+
+  //E-book-SubCategory
+  addBookSubCategory: `${apiBaseUrl}add/book/subcategory/admin`,
+  getBookSubCategory: `${apiBaseUrl}get/all/subcategory`,
+  deleteSubBookCategory: `${apiBaseUrl}delete/subcategory/admin`,
+  updateSubBookCategory: `${apiBaseUrl}update/subcategory/admin`,
+
+  //E-book
+  addBook: `${apiBaseUrl}add/book/admin`,
+  getBook: `${apiBaseUrl}get/book/by/id/admin`,
+  getBookBYID: `${apiBaseUrl}get/book/by/id/admin`,
+  getBookBYCategory: `${apiBaseUrl}get/all/book/with/category`,  
+  deleteBook: `${apiBaseUrl}delete/book/admin`,
+  updateBook: `${apiBaseUrl}update/event/admin`,
+
+  //Banner
+  addBanner: `${apiBaseUrl}add/banner/admin`,
+  getBanner: `${apiBaseUrl}get/all/banner/admin`,
+  getBannerBYID: `${apiBaseUrl}get/banner/by/id/admin`,
+  deleteBanner: `${apiBaseUrl}delete/banner/admin`,
+  updateBanner: `${apiBaseUrl}update/banner/admin`,
+
+  //Help Section
+  addHelp: `${apiBaseUrl}post/help`,
+  getHelp: `${apiBaseUrl}get/help/details`, 
+
+
+  addHomeVideo: `${apiBaseUrl}post/add/video/home/admin`,
+  getHomeVideo: `${apiBaseUrl}get/all/video/home/admin`,
+  getHomeVideoID: `${apiBaseUrl}get/video/by/video/type/home/admin`,
+  deleteHomeVideo: `${apiBaseUrl}delete/video/home/admin`,
+  updateHomeVideo: `${apiBaseUrl}update/video/home/admin`,
+
+
+  addNotification: `${apiBaseUrl}post/add/notification/admin`,
+  getNotification: `${apiBaseUrl}get/all/notification/admin`,
+  deleteNotification: `${apiBaseUrl}delete/notification/admin`,
+  updateNotification: `${apiBaseUrl}update/notification/admin`,
+
 };
 
 export const APIRequest = async (
@@ -37,7 +107,6 @@ export const APIRequest = async (
         method: config.method,
         url: config.url,
         data: config.body,
-        // timeout: 180000, // Wait for 5 seconds
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
@@ -59,7 +128,7 @@ export const APIRequest = async (
     // console.log(data);
     axios(data)
       .then((res) => {
-        // console.log(res, 'api--------');
+         console.log(res, 'api--------');
         if (!res?.data?.error) {
           onSuccess(res?.data);
         } else {
