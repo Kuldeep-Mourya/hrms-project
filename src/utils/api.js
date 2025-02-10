@@ -1,7 +1,7 @@
 import axios from "axios";
 import ClearSession from "./ClearSession";
 
-export const BASEURL = "https://guruji.bhadaapp.com/";
+export const BASEURL = "https://guruji.bhadaapp.com";
 
 const apiBaseUrl = `${BASEURL}/api/`;
 
