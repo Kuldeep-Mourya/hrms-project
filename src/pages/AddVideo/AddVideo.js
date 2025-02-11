@@ -25,7 +25,7 @@ const AddVideo = () => {
 
   const GetAllData = () => {
     const config = {
-      url: ApiUrl?.getcategory,
+      url: ApiUrl?.getAllSubcategory,
       method: "get",
     };
     APIRequest(config, (res) => {
@@ -108,14 +108,14 @@ const AddVideo = () => {
         <form onSubmit={addVideoHandler}>
           <div className="top_class">
             <div className="title">
-              <label>Category</label>
+              <label>Sub Category</label>
               <select
                 name="videoSubCategoryId"
                 value={formData.videoSubCategoryId}
                 onChange={onchangeHandler}
                 required
               >
-                <option value="">Select Category</option>
+                <option value="">Select Sub Category</option>
                 {getData && getData.length > 0 && getData.map((category) => (
                   <option key={category._id} value={category._id}>
                     {category.categoryName}
@@ -154,7 +154,8 @@ const AddVideo = () => {
                 </label>
                 <input
                   type="file"
-                  name="uploadedfile"
+                  id="photo"
+                  name="photo"
                   accept="image/*"
                   style={{ display: "none" }}
                   onChange={handleFileChange}

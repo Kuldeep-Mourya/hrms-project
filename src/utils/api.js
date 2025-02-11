@@ -18,7 +18,7 @@ export const ApiUrl = {
 
   getHomeUserCount: `${apiBaseUrl}user/count`,
 
-  // video Category
+ // video Category
   addcategory: `${apiBaseUrl}add/category/video/admin`,
   getcategory: `${apiBaseUrl}get/video/category/admin`,
   updatecategory: `${apiBaseUrl}update/video/category/admin`,
@@ -61,7 +61,7 @@ export const ApiUrl = {
   addBook: `${apiBaseUrl}add/book/admin`,
   getBook: `${apiBaseUrl}get/book/by/id/admin`,
   getBookBYID: `${apiBaseUrl}get/book/by/id/admin`,
-  getBookBYCategory: `${apiBaseUrl}get/all/book/with/category`,
+  getBookBYCategory: `${apiBaseUrl}get/all/book/with/category`,  
   deleteBook: `${apiBaseUrl}delete/book/admin`,
   updateBook: `${apiBaseUrl}update/event/admin`,
 
@@ -74,7 +74,7 @@ export const ApiUrl = {
 
   //Help Section
   addHelp: `${apiBaseUrl}post/help`,
-  getHelp: `${apiBaseUrl}get/help/details`,
+  getHelp: `${apiBaseUrl}get/help/details`, 
 
 
   addHomeVideo: `${apiBaseUrl}post/add/video/home/admin`,
@@ -128,7 +128,7 @@ export const APIRequest = async (
     // console.log(data);
     axios(data)
       .then((res) => {
-        console.log(res, 'api--------');
+         console.log(res, 'api--------');
         if (!res?.data?.error) {
           onSuccess(res?.data);
         } else {
