@@ -1,4 +1,4 @@
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import TitleChanger from '../../TitleChanger/TitleChanger';
 import BreadCrumb from '../../components/Breadcrumb/index';
 import { FaCamera } from "react-icons/fa";
@@ -15,9 +15,8 @@ const AddNewEvent = () => {
     time: "",
     description: "",
     uploadedfile: null,
-  })
-
-
+    event: [{ eventType: "", startDate: "", endDate: "", startTime: "", endTime: "" }] // Reset event state
+  });
 
   const formatDate = (date) => {
     if (!date) return "";
@@ -63,10 +62,10 @@ const AddNewEvent = () => {
     setEventData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-
+  // Handler to add more events
   const addEventHandler = (e) => {
     e.preventDefault();
-    setIsLoading(true)
+    setIsLoading(true);
 
     const formatedTime = formatTime(eventData?.time);
     const formatedDate = formatDate(eventData?.date);
@@ -77,22 +76,46 @@ const AddNewEvent = () => {
     formData.append("date", formatedDate);
     formData.append("time", formatedTime);
     formData.append("description", eventData.description);
+
     if (eventData.uploadedfile) {
       formData.append("uploadedfile", eventData.uploadedfile);
     }
 
+    const eventArray = eventData.event.map((event, index) => ({
+      eventType: event.eventType,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      startTime: event.startTime,
+      endTime: event.endTime,
+    }));
+  
+    formData.append("event", JSON.stringify(eventArray));
+  
+    // Log the formData to the console
+    for (let [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
+  
+
+    for (let [key, value] of formData.entries()) {
+      console.log(key, value);
+    }
+  
+
     const config = {
       url: ApiUrl?.addEvent,
       method: "POST",
-      body: formData
-    }
+      body: formData,
+    };
 
     APIRequestWithFile(
       config,
       (res) => {
         if (!res.error) {
-          setIsLoading(false)
+          setIsLoading(false);
           toast.success(res?.message);
+
+          // Reset the form fields to blank
           setEventData({
             title: "",
             address: "",
@@ -100,17 +123,23 @@ const AddNewEvent = () => {
             time: "",
             description: "",
             uploadedfile: null,
-          })
-          setPreview(null)
+            event: [{ eventType: "", startDate: "", endDate: "", startTime: "", endTime: "" }] // Reset event data
+          });
+          setPreview(null); // Reset the image preview
         }
       },
       (err) => {
-        toast.error(err?.message)
-        setIsLoading(false)
+        toast.error(err?.message);
+        setIsLoading(false);
       }
-    )
-  }
+    );
+  };
 
+  // Handler to remove an event
+  const removeEventHandler = (index) => {
+    const updatedEvents = eventData.event.filter((_, i) => i !== index);
+    setEventData((prevData) => ({ ...prevData, event: updatedEvents }));
+  };
 
   return (
     <>
@@ -192,23 +221,122 @@ const AddNewEvent = () => {
               />
             </div>
           </div>
+
+          {/* Render multiple event inputs */}
+          {eventData.event.map((event, index) => (
+            <div key={index} className="top_class">
+              <div className="title">
+                <label>Event Type</label>
+                <input
+                  type="text"
+                  name={`eventType_${index}`}
+                  value={event.eventType}
+                  onChange={(e) => {
+                    const updatedEvent = [...eventData.event];
+                    updatedEvent[index].eventType = e.target.value;
+                    setEventData((prevData) => ({ ...prevData, event: updatedEvent }));
+                  }}
+                  placeholder="Enter Event Type"
+                  required
+                />
+              </div>
+
+              <div className="title">
+                <label>Start Date</label>
+                <input
+                  type="date"
+                  name={`startDate_${index}`}
+                  value={event.startDate}
+                  onChange={(e) => {
+                    const updatedEvent = [...eventData.event];
+                    updatedEvent[index].startDate = e.target.value;
+                    setEventData((prevData) => ({ ...prevData, event: updatedEvent }));
+                  }}
+                  required
+                />
+              </div>
+
+              <div className="title">
+                <label>End Date</label>
+                <input
+                  type="date"
+                  name={`endDate_${index}`}
+                  value={event.endDate}
+                  onChange={(e) => {
+                    const updatedEvent = [...eventData.event];
+                    updatedEvent[index].endDate = e.target.value;
+                    setEventData((prevData) => ({ ...prevData, event: updatedEvent }));
+                  }}
+                  required
+                />
+              </div>
+
+              <div className="title">
+                <label>Start Time</label>
+                <input
+                  type="time"
+                  name={`startTime_${index}`}
+                  value={event.startTime}
+                  onChange={(e) => {
+                    const updatedEvent = [...eventData.event];
+                    updatedEvent[index].startTime = e.target.value;
+                    setEventData((prevData) => ({ ...prevData, event: updatedEvent }));
+                  }}
+                  required
+                />
+              </div>
+
+              <div className="title">
+                <label>End Time</label>
+                <input
+                  type="time"
+                  name={`endTime_${index}`}
+                  value={event.endTime}
+                  onChange={(e) => {
+                    const updatedEvent = [...eventData.event];
+                    updatedEvent[index].endTime = e.target.value;
+                    setEventData((prevData) => ({ ...prevData, event: updatedEvent }));
+                  }}
+                  required
+                />
+              </div>
+
+              {/* Button to remove the event */}
+              {index > 0 && (
+                <button
+                  type="button"
+                  onClick={() => removeEventHandler(index)}
+                  style={{ background: "red", color: "white", padding: "5px" }}
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+          ))}
+
+          <div className="btn-add-new">
+            <button type="button" onClick={() => setEventData(prev => ({
+              ...prev,
+              event: [...prev.event, { eventType: "", startDate: "", endDate: "", startTime: "", endTime: "" }]
+            }))}>
+              Add More Events
+            </button>
+          </div>
+
           <div className="top_class">
             <div className="textarea_title">
-              <label>Describtion</label>
+              <label>Description</label>
               <textarea
-                type="text"
                 name="description"
                 value={eventData?.description}
                 onChange={onchangeHandler}
-                placeholder="Enter your describtion"
+                placeholder="Enter your description"
                 rows="4"
               />
             </div>
           </div>
           <div className="btn-add-new">
-            <button
-              type="submit"
-            >{isLoading ? "Adding... " : "Add Now"}</button>
+            <button type="submit">{isLoading ? "Adding... " : "Add Now"}</button>
           </div>
         </form>
       </div>
