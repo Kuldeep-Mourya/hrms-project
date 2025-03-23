@@ -41,6 +41,7 @@ const Addebook = () => {
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      console.log("Selected image file: ", file); // Log to check if the file is selected
       const reader = new FileReader();
       reader.onload = () => {
         setPreview(reader.result); // Set the preview URL
@@ -57,6 +58,7 @@ const Addebook = () => {
   const handleBookLinkChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      console.log("Selected book file: ", file); // Log to check if the file is selected
       setFileLink(file.name); // Show the file name after selection
       setFormData((prev) => ({
         ...prev,
@@ -80,6 +82,15 @@ const Addebook = () => {
       setIsLoading(false);
       return;
     }
+
+    // Ensure the image file is also selected if needed
+    if (!formData.uploadedfile) {
+      toast.error("Please select an image file.");
+      setIsLoading(false);
+      return;
+    }
+
+    console.log("Form Data:", formData);  // Log the form data to ensure files are there
 
     const formDataToSubmit = new FormData();
     formDataToSubmit.append("bookCategoryId", formData.bookCategoryId);
@@ -115,7 +126,7 @@ const Addebook = () => {
           });
           setPreview(null); // Clear preview
           setFileLink(null); // Clear file link
-          navigate("/app/ebook-management");
+          navigate("/app/e-books-category-management");
         }
       },
       (err) => {
@@ -173,17 +184,14 @@ const Addebook = () => {
           </div>
 
           {/* Image Upload Section */}
-          <div className="input_changes" style={{ marginTop: "40px" }}>
-            <div className="photo-upload" style={{ width: "50%" }}>
-              <div className="photo-upload-div">
-                <label htmlFor="photo" className="camera">
-                  <FaCamera size={30} />
-                </label>
+          <div  >
+              <div >
+               <label>Book Image</label>
                 <input
                   type="file"
                   name="uploadedfile"
                   accept="image/*"
-                  style={{ display: "none" }}
+                  style={{ display: "block" }} // Ensure visibility
                   onChange={handleFileChange}
                 />
               </div>
@@ -201,18 +209,15 @@ const Addebook = () => {
                 />
               )}
             </div>
-          </div>
 
           {/* Book File Upload Section */}
-          <div className="input_changes" style={{ marginTop: "40px" }}>
-            <div className="photo-upload" style={{ width: "50%" }}>
-              <div className="photo-upload-div">
+          <div >
                 <label>Book Link</label>
                 <input
                   type="file"
                   id="bookLink"
                   name="bookLink"
-                  style={{ width: "100%", height: "46px" }}
+                  style={{ display: 'block', width: '100%', height: '46px' }}
                   onChange={handleBookLinkChange}
                   required
                 />
@@ -223,8 +228,7 @@ const Addebook = () => {
                   <span>{fileLink}</span>
                 </div>
               )}
-            </div>
-          </div>
+          
 
           {/* Submit Button */}
           <div className="btn-add-new">

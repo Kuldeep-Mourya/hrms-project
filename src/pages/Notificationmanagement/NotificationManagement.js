@@ -163,8 +163,10 @@ const NotificationManagement = () => {
               <th>Sr.No</th>
               <th>Title</th>
               <th>Message</th>
-              <th>Date</th>
-              <th>Time</th>
+              <th>Date Time</th>
+              <th>Type</th>
+              <th>status</th>
+              <th>createdAt</th>
             </tr>
           </thead>
           <tbody>
@@ -172,13 +174,12 @@ const NotificationManagement = () => {
               <tr key={item._id}>
                 <td>{index + 1}</td>
                 <td>{item.title}</td>
-                <td>{item.messgae}</td>
-                <td>{item.date}</td>
-                <td>{item.time}</td>
-                <td>
-                  <button onClick={() => handleEditOpen(item)}>Edit</button>
-                  <button onClick={() => Delete(item._id)}>Delete</button>
-                </td>
+                <td>{item.description}</td>
+                <td>{item.scheduleDateTime}</td>
+                <td>{item.NotificationType}</td>
+                <td>{item.status}</td>
+                <td>{item.createdAt}</td>
+               
               </tr>
             ))}
           </tbody>

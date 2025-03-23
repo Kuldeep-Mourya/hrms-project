@@ -9,11 +9,16 @@ import UserManagement from "../pages/UserManagement/UserManagement";
 import AddNewEvent from "../pages/Add-New-Event/AddNewEvent";
 import Addvideocategory from "../pages/Addvideocategory/Addvideocategory";
 import Addvideosubcategory from '../pages/AddvideoSubcategory/Addvideosubcategory';
+import Addvideosubsubcategory from '../pages/AddvideoSubSubcategory/Addvideosubsubcategory';
+
 import Addbanner from "../pages/Addbaner/Addbanner";
 import Addebook from "../pages/Addebook/Addebook";
 import Pushnotification from "../pages/Pushnotification/Pushnotification";
 import Userdetail from "../pages/Userdetail/Userdetail";
 import VideoSubcategoryManagement from "../pages/VideoSubcategoryManagement/VideoSubcategoryManagement";
+import VideoSubSubcategoryManagement from "../pages/VideoSubSubcategoryManagement/VideoSubSubcategoryManagement";
+
+
 import Video from "../pages/Video/Video";
 import EBooksCategoryManagement from "../pages/EBooksCategoryManagement/EBooksCategoryManagement";
 import CreateNewNotification from "../pages/CreateNewNotification/CreateNewNotification";
@@ -100,6 +105,11 @@ const routes = [
     service: true,
   },
   {
+    path: "/add-video-sub-subcategory",
+    component: Addvideosubsubcategory,
+    service: true,
+  },
+  {
     path: "/video",
     component: Video,
     service: true,
@@ -164,6 +174,11 @@ const routes = [
   {
     path: "/video-subcategory-management",
     component: VideoSubcategoryManagement,
+    service: true,
+  },
+  {
+    path: "/video-sub-subcategory-management",
+    component: VideoSubSubcategoryManagement,
     service: true,
   },
   

@@ -11,15 +11,17 @@ const CreateNewNotification = () => {
 
   const [formData, setFormData] = useState({
     title: "",
-    messgae: "",
-    calltoaction: "now",  // Default value for the dropdown
+    message: "",  // Fixed typo here
+    calltoaction: "now",
     date: "",
     time: "",
   });
 
   const Add = (e) => {
     e.preventDefault();
-    if (!formData.title || !formData.description || !formData.call_to_action) {
+
+    // Validate required fields
+    if (!formData.title || !formData.message || !formData.calltoaction) {
       toast.error("Please fill out all required fields.");
       return;
     }
@@ -28,7 +30,7 @@ const CreateNewNotification = () => {
 
     const formDataToSend = new FormData();
     formDataToSend.append("title", formData.title);
-    formDataToSend.append("message", formData.message);
+    formDataToSend.append("message", formData.message);  // Fixed typo here
     formDataToSend.append("calltoaction", formData.calltoaction);
     formDataToSend.append("date", formData.date);
     formDataToSend.append("time", formData.time);

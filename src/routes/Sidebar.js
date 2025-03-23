@@ -47,6 +47,11 @@ const SidebarRoute = [
         name: "Video Sub Category",
       },
       {
+        path: "/app/video-sub-subcategory-management",
+        icon: <MdOutlineVideoLibrary size={24} />,
+        name: "Video Sub Sub Category",
+      },
+      {
         path: "/app/addvideo",
         icon: <RiVideoAddLine size={24} />,
         name: "Add Video",
@@ -136,11 +141,11 @@ const SidebarRoute = [
       },
     ],
   },
-  {
-    path: "/app/query-Management",
-    icon: <MdOutlineQueryStats size={28} />,
-    name: "Query Management",
-  },
+  // {
+  //   path: "/app/query-Management",
+  //   icon: <MdOutlineQueryStats size={28} />,
+  //   name: "Query Management",
+  // },
   {
     name: "User Management",
     icon: <FaHospitalUser size={28} />,

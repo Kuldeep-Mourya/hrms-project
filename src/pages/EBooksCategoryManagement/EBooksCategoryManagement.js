@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import TitleChanger from '../../TitleChanger/TitleChanger';
 import BreadCrumb from '../../components/Breadcrumb/index';
-import { MdDelete, MdEdit } from "react-icons/md";
+import { MdAdd, MdDelete, MdEdit,MdVisibility  } from "react-icons/md";
 import { IoIosSearch } from 'react-icons/io';
 import { toast } from 'react-toastify';
 import { APIRequest, APIRequestWithFile, ApiUrl } from '../../utils/api';
@@ -99,6 +99,14 @@ const EBooksCategoryManagement = () => {
         setIsLoading(false);
       }
     );
+  };
+
+  const handleViewOpen = (item) => { // Open view modal
+    
+  };
+
+  const handleAddOpen = (item) => { // Open view modal
+    
   };
 
 
@@ -215,9 +223,11 @@ const EBooksCategoryManagement = () => {
               <th>Thumbnail</th>
               <th>Number of subcategories</th>
               <th>Number of videos</th>
+              <th>Book</th>
               <th>Action</th>
             </tr>
           </thead>
+          
           <tbody>
             {filteredData?.map((category, index) => (
               <tr key={category._id}>
@@ -235,6 +245,19 @@ const EBooksCategoryManagement = () => {
                 </td>
                 <td>{category.subcategoryCount || "0"}</td>
                 <td>{category.videoCount || "0"}</td>
+                <td>
+                  <div className="actions">
+                  <button className="edit" onClick={() => handleAddOpen(category)}>
+                      <MdAdd />
+                    </button>
+                  
+                    
+                    <button className="view" onClick={() => handleViewOpen(category)}> {/* View button */}
+                      <MdVisibility />
+                    </button>
+                   
+                  </div>
+                </td>
                 <td>
                   <div className="actions">
                     <button className="edit" onClick={() => handleEditOpen(category)}>
