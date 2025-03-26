@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import TitleChanger from '../../TitleChanger/TitleChanger';
-import BreadCrumb from '../../components/Breadcrumb/index';
+import TitleChanger from "../../TitleChanger/TitleChanger";
+import BreadCrumb from "../../components/Breadcrumb/index";
 import { FaCamera } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { APIRequest, APIRequestWithFile, ApiUrl } from "../../utils/api";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
 
 const AddVideo = () => {
   const [preview, setPreview] = useState(null);
@@ -33,44 +33,55 @@ const AddVideo = () => {
       url: ApiUrl?.getcategory,
       method: "get",
     };
-    APIRequest(config, (res) => {
-      if (!res?.error) {
-        setData(res?.data); 
+    APIRequest(
+      config,
+      (res) => {
+        if (!res?.error) {
+          setData(res?.data);
+        }
+      },
+      (err) => {
+        toast.error("Failed to fetch categories");
       }
-    }, (err) => {
-      toast.error("Failed to fetch categories");
-    });
+    );
   };
 
   const GetAllSubCategoryData = (videoCategoryId) => {
-
-    console.log("sssssssss",videoCategoryId)
+    console.log("sssssssss", videoCategoryId);
     const config = {
       url: `${ApiUrl?.getsubAllcategoryByid}?videoCategoryId=${videoCategoryId}`,
-      method: "GET", 
+      method: "GET",
     };
-    APIRequest(config, (res) => {
-      console.log(res)
-      if (!res?.error) {
-        setSubCategoryData(res); 
+    APIRequest(
+      config,
+      (res) => {
+        console.log(res);
+        if (!res?.error) {
+          setSubCategoryData(res);
+        }
+      },
+      (err) => {
+        toast.error("Failed to fetch subcategories");
       }
-    }, (err) => {
-      toast.error("Failed to fetch subcategories");
-    });
+    );
   };
 
   const GetAllSubSubCategoryData = (videoSubCategoryId) => {
     const config = {
       url: `${ApiUrl?.getAllsubSubcategory}?videoSubCategoryId=${videoSubCategoryId}`,
-      method: "GET", 
+      method: "GET",
     };
-    APIRequest(config, (res) => {
-      if (!res?.error) {
-        setSubSubCategoryData(res?.data); 
+    APIRequest(
+      config,
+      (res) => {
+        if (!res?.error) {
+          setSubSubCategoryData(res?.data);
+        }
+      },
+      (err) => {
+        toast.error("Failed to fetch sub-subcategories");
       }
-    }, (err) => {
-      toast.error("Failed to fetch sub-subcategories");
-    });
+    );
   };
 
   const handleFileChange = (e) => {
@@ -101,11 +112,11 @@ const AddVideo = () => {
       const updatedData = { ...prevData, [name]: value };
 
       if (name === "videoCategoryId") {
-        GetAllSubCategoryData(value); 
+        GetAllSubCategoryData(value);
       }
 
       if (name === "videoSubCategoryId") {
-        GetAllSubSubCategoryData(value); 
+        GetAllSubSubCategoryData(value);
       }
 
       return updatedData;
@@ -124,7 +135,10 @@ const AddVideo = () => {
     }
 
     const formDataToSubmit = new FormData();
-    formDataToSubmit.append("videoSubSubCategoryId", formData.videoSubSubCategoryId);
+    formDataToSubmit.append(
+      "videoSubSubCategoryId",
+      formData.videoSubSubCategoryId
+    );
     formDataToSubmit.append("videoName", formData.videoName);
     formDataToSubmit.append("videoLink", formData.videoLink);
     formDataToSubmit.append("videoDescription", formData.longvideoDescription);
@@ -171,160 +185,171 @@ const AddVideo = () => {
       <TitleChanger title="Add Videos" />
       <BreadCrumb pageTitle="Add Videos" />
       <div className="add_event add_video_category">
-  <form onSubmit={addVideoHandler}>
-    <div className="top_class">
-      {/* Category Section */}
-      <div className="title">
-        <label>Category</label>
-        <select
-          name="videoCategoryId"
-          value={formData.videoCategoryId}
-          onChange={onchangeHandler}
-          required
-        >
-          <option value="">Select Category</option>
-          {getData && getData.length > 0 && getData.map((category) => (
-            <option key={category._id} value={category._id}>
-              {category.categoryName}
-            </option>
-          ))}
-        </select>
+        <form onSubmit={addVideoHandler}>
+          <div className="top_class">
+            {/* Category Section */}
+            <div className="title">
+              <label>Category</label>
+              <select
+                name="videoCategoryId"
+                value={formData.videoCategoryId}
+                onChange={onchangeHandler}
+                required
+              >
+                <option value="">Select Category</option>
+                {getData &&
+                  getData.length > 0 &&
+                  getData.map((category) => (
+                    <option key={category._id} value={category._id}>
+                      {category.categoryName}
+                    </option>
+                  ))}
+              </select>
+            </div>
+
+            {/* Sub Category Section */}
+            <div className="title">
+              <label>Sub Category</label>
+              <select
+                name="videoSubCategoryId"
+                value={formData.videoSubCategoryId}
+                onChange={onchangeHandler}
+                required
+              >
+                <option value="">Select Sub Category</option>
+                {getSubCategoryData &&
+                  getSubCategoryData.length > 0 &&
+                  getSubCategoryData.map((category) => (
+                    <option key={category._id} value={category._id}>
+                      {category.subCategoryName}
+                    </option>
+                  ))}
+              </select>
+            </div>
+
+            {/* Sub Sub Category Section */}
+            <div className="title">
+              <label>Sub Sub Category</label>
+              <select
+                name="videoSubSubCategoryId"
+                value={formData.videoSubSubCategoryId}
+                onChange={onchangeHandler}
+                required
+              >
+                <option value="">Select Sub Sub Category</option>
+                {getSubSubCategoryData &&
+                  getSubSubCategoryData.length > 0 &&
+                  getSubSubCategoryData.map((category) => (
+                    <option key={category._id} value={category._id}>
+                      {category.subSubCategoryName}
+                    </option>
+                  ))}
+              </select>
+            </div>
+
+            {/* Video Name */}
+            <div className="title">
+              <label>Video Name</label>
+              <input
+                type="text"
+                name="videoName"
+                value={formData.videoName}
+                onChange={onchangeHandler}
+                placeholder="Enter Video name"
+                required
+              />
+            </div>
+          </div>
+
+          {/* New Row for Short Description and Long Description */}
+          <div
+            className="description_row"
+            style={{ display: "flex", gap: "20px", marginTop: "20px" }}
+          >
+            {/* Short Description (textarea) */}
+            <div className="title" style={{ flex: 1 }}>
+              <label>Short Description</label>
+              <textarea
+                name="subSubCategoryShortDescription"
+                value={formData.subSubCategoryShortDescription}
+                onChange={onchangeHandler}
+                placeholder="Enter Short Description"
+                required
+                rows="4"
+                style={{ width: "100%", padding: "10px", borderRadius: "5px" }}
+              />
+            </div>
+
+            {/* Long Description (textarea) */}
+            <div className="title" style={{ flex: 1 }}>
+              <label>Long Description</label>
+              <textarea
+                name="longvideoDescription"
+                value={formData.longvideoDescription}
+                onChange={onchangeHandler}
+                placeholder="Enter Long Description"
+                required
+                rows="4"
+                style={{ width: "100%", padding: "10px", borderRadius: "5px" }}
+              />
+            </div>
+          </div>
+
+          {/* Input Changes Section */}
+          <div
+            className="input_changes"
+            style={{ display: "flex", marginTop: "40px", gap: "20px" }}
+          >
+            {/* Photo Upload */}
+            <div className="photo-upload" style={{ flex: 1 }}>
+              <div className="photo-upload-div">
+                <label htmlFor="photo" className="camera">
+                  <FaCamera size={30} />
+                </label>
+                <input
+                  type="file"
+                  id="photo"
+                  name="photo"
+                  accept="image/*"
+                  style={{ display: "none" }}
+                  onChange={handleFileChange}
+                />
+              </div>
+              {preview && (
+                <img
+                  src={preview}
+                  alt="Preview"
+                  style={{
+                    width: "150px",
+                    height: "100px",
+                    borderRadius: "8px",
+                    marginTop: "10px",
+                  }}
+                />
+              )}
+            </div>
+
+            {/* Video Link Section */}
+            <div className="title" style={{ flex: 1 }}>
+              <label>Video Link</label>
+              <input
+                style={{ width: "100%", height: "46px" }}
+                type="text"
+                name="videoLink"
+                value={formData.videoLink}
+                onChange={onchangeHandler}
+                placeholder="Enter video Link"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Submit Button */}
+          <div className="btn-add-new" style={{ marginTop: "30px" }}>
+            <button type="submit">{isLoading ? "Adding..." : "Add Now"}</button>
+          </div>
+        </form>
       </div>
-
-      {/* Sub Category Section */}
-      <div className="title">
-        <label>Sub Category</label>
-        <select
-          name="videoSubCategoryId"
-          value={formData.videoSubCategoryId}
-          onChange={onchangeHandler}
-          required
-        >
-          <option value="">Select Sub Category</option>
-          {getSubCategoryData && getSubCategoryData.length > 0 && getSubCategoryData.map((category) => (
-            <option key={category._id} value={category._id}>
-              {category.subCategoryName}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Sub Sub Category Section */}
-      <div className="title">
-        <label>Sub Sub Category</label>
-        <select
-          name="videoSubSubCategoryId"
-          value={formData.videoSubSubCategoryId}
-          onChange={onchangeHandler}
-          required
-        >
-          <option value="">Select Sub Sub Category</option>
-          {getSubSubCategoryData && getSubSubCategoryData.length > 0 && getSubSubCategoryData.map((category) => (
-            <option key={category._id} value={category._id}>
-              {category.subSubCategoryName}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Video Name */}
-      <div className="title">
-        <label>Video Name</label>
-        <input
-          type="text"
-          name="videoName"
-          value={formData.videoName}
-          onChange={onchangeHandler}
-          placeholder="Enter Video name"
-          required
-        />
-      </div>
-    </div>
-
-    {/* New Row for Short Description and Long Description */}
-    <div className="description_row" style={{ display: "flex", gap: "20px", marginTop: "20px" }}>
-      {/* Short Description (textarea) */}
-      <div className="title" style={{ flex: 1 }}>
-        <label>Short Description</label>
-        <textarea
-          name="subSubCategoryShortDescription"
-          value={formData.subSubCategoryShortDescription}
-          onChange={onchangeHandler}
-          placeholder="Enter Short Description"
-          required
-          rows="4"
-          style={{ width: "100%", padding: "10px", borderRadius: "5px" }}
-        />
-      </div>
-
-      {/* Long Description (textarea) */}
-      <div className="title" style={{ flex: 1 }}>
-        <label>Long Description</label>
-        <textarea
-          name="longvideoDescription"
-          value={formData.longvideoDescription}
-          onChange={onchangeHandler}
-          placeholder="Enter Long Description"
-          required
-          rows="4"
-          style={{ width: "100%", padding: "10px", borderRadius: "5px" }}
-        />
-      </div>
-    </div>
-
-    {/* Input Changes Section */}
-    <div className="input_changes" style={{ display: "flex", marginTop: "40px", gap: "20px" }}>
-      {/* Photo Upload */}
-      <div className="photo-upload" style={{ flex: 1 }}>
-        <div className="photo-upload-div">
-          <label htmlFor="photo" className="camera">
-            <FaCamera size={30} />
-          </label>
-          <input
-            type="file"
-            id="photo"
-            name="photo"
-            accept="image/*"
-            style={{ display: "none" }}
-            onChange={handleFileChange}
-          />
-        </div>
-        {preview && (
-          <img
-            src={preview}
-            alt="Preview"
-            style={{
-              width: "150px",
-              height: "100px",
-              borderRadius: "8px",
-              marginTop: "10px",
-            }}
-          />
-        )}
-      </div>
-
-      {/* Video Link Section */}
-      <div className="title" style={{ flex: 1 }}>
-        <label>Video Link</label>
-        <input
-          style={{ width: "100%", height: "46px" }}
-          type="text"
-          name="videoLink"
-          value={formData.videoLink}
-          onChange={onchangeHandler}
-          placeholder="Enter video Link"
-          required
-        />
-      </div>
-    </div>
-
-    {/* Submit Button */}
-    <div className="btn-add-new" style={{ marginTop: "30px" }}>
-      <button type="submit">{isLoading ? "Adding..." : "Add Now"}</button>
-    </div>
-  </form>
-</div>
-
     </>
   );
 };
