@@ -20,13 +20,11 @@ const CreateNewNotification = () => {
   const Add = (e) => {
     e.preventDefault();
 
-    // Validate required fields
     if (!formData.title || !formData.description || !formData.callToAction) {
       toast.error("Please fill out all required fields.");
       return;
     }
 
-    // If the action is 'send_after_some_time' and no date/time is set
     if (formData.callToAction === 'after_some_time' && !formData.scheduleDateTime) {
       toast.error("Please select a date and time for the notification.");
       return;
@@ -42,11 +40,11 @@ const CreateNewNotification = () => {
     formDataToSend.append("scheduleDateTime", formData.scheduleDateTime);
 
     const formDataObj = {};
-formDataToSend.forEach((value, key) => {
-  formDataObj[key] = value;
-});
+    formDataToSend.forEach((value, key) => {
+      formDataObj[key] = value;
+    });
 
-console.log(formDataObj); // Log the data in the desired structure
+    console.log(formDataObj); 
 
     const config = {
       url: `${ApiUrl?.addNotification}`,
@@ -118,7 +116,7 @@ console.log(formDataObj); // Log the data in the desired structure
                 value={formData.callToAction}
                 onChange={(e) => setFormData({ ...formData, callToAction: e.target.value })}
               >
-                <option value="send_now">Send Now</option>
+                <option value="Send Now">Send Now</option>
                 <option value="after_some_time">Send After Some Time</option>
               </select>
             </div>
