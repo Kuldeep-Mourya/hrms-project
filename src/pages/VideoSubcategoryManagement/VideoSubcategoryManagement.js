@@ -208,6 +208,7 @@ const VideoSubcategoryManagement = () => {
             <tr>
               <th>Sr No</th>
               <th>Category name</th>
+              <th>Sub Category name</th>
               <th>Short Discription</th>
               <th>Thumbnail</th>
               <th>Number of subcategories</th>
@@ -220,6 +221,7 @@ const VideoSubcategoryManagement = () => {
               <tr key={category._id}>
                 <td>{index + 1}</td>
                 <td>{category.categoryName || "N/A"}</td>
+                <td>{category.subCategoryName || "N/A"}</td>
                 <td>{category.shortDescription || "N/A"}</td>
                 <td>
                   <img

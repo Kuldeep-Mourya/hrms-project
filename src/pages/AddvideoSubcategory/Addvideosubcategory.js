@@ -125,7 +125,7 @@ const Addvideosubcategory = () => {
               <label>Short Description</label>
               <input
                 type="text"
-                name="shortDescription"
+                name="SubCategoryShortDescription"
                 value={formData.SubCategoryShortDescription}
                 onChange={(e) => setFormData({ ...formData, SubCategoryShortDescription: e.target.value })}
                 placeholder="Enter Short Description"

@@ -53,7 +53,7 @@ const VideoSubSubcategoryManagement = () => {
   const GetAllData = () => {
     setIsLoading(true);
     const config = {
-      url: ApiUrl?.getAllSubcategory,
+      url: ApiUrl?.getAllsubSubcategory,
       method: "get",
     };
     APIRequest(
@@ -173,8 +173,8 @@ const VideoSubSubcategoryManagement = () => {
   };
 
   const filteredData = data.filter((category) =>
-    category.categoryName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    category.shortDescription.toLowerCase().includes(searchQuery.toLowerCase())
+    category.subSubCategoryName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    category.subSubCategoryShortDescription.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   useEffect(() => {
@@ -208,6 +208,8 @@ const VideoSubSubcategoryManagement = () => {
             <tr>
               <th>Sr No</th>
               <th>Category name</th>
+              <th>Sub Category name</th>
+              <th>Sub Sub CategoryName</th>             
               <th>Short Discription</th>
               <th>Thumbnail</th>
               <th>Number of subcategories</th>
@@ -219,8 +221,10 @@ const VideoSubSubcategoryManagement = () => {
             {filteredData?.map((category, index) => (
               <tr key={category._id}>
                 <td>{index + 1}</td>
-                <td>{category.categoryName || "N/A"}</td>
-                <td>{category.shortDescription || "N/A"}</td>
+                <td></td>
+                <td>{category.SubcategoryName || "N/A"}</td>
+                <td>{category.subSubCategoryName || "N/A"}</td>
+                <td>{category.subSubCategoryShortDescription || "N/A"}</td>
                 <td>
                   <img
                     src={category.uploadedfile || "/images/default-thumbnail.png"}

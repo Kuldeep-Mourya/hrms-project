@@ -11,9 +11,9 @@ const Addvideosubsubcategory = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [getData, setData] = useState([]);
   const [formData, setFormData] = useState({
-    videoCategoryId: "",
-    subCategoryName: "",
-    SubCategoryShortDescription: "",
+    videoSubCategoryId: "",
+    subSubCategoryName: "",
+    subSubCategoryShortDescription: "",
     uploadedfile: null,
   });
   const navigate = useNavigate();
@@ -60,13 +60,13 @@ const Addvideosubsubcategory = () => {
 
     // Prepare FormData for file upload
     const formDataToSend = new FormData();
-    formDataToSend.append("videoCategoryId", formData.videoCategoryId);
-    formDataToSend.append("subCategoryName", formData.subCategoryName);
-    formDataToSend.append("SubCategoryShortDescription", formData.SubCategoryShortDescription);
+    formDataToSend.append("videoSubCategoryId", formData.videoSubCategoryId);
+    formDataToSend.append("subSubCategoryName", formData.subSubCategoryName);
+    formDataToSend.append("subSubCategoryShortDescription", formData.subSubCategoryShortDescription);
     formDataToSend.append("uploadedfile", formData.uploadedfile);
 
     const config = {
-      url: `${ApiUrl?.addsubcategory}`,
+      url: `${ApiUrl?.addssububcategory}`,
       method: "POST",
       body: formDataToSend,
     };
@@ -74,7 +74,7 @@ const Addvideosubsubcategory = () => {
     APIRequestWithFile(config, (res) => {
       if (!res?.error) {
         toast.success(res?.message);
-        navigate("/app/video-subcategory-management");
+        navigate("/app/video-sub-subcategory-management");
       } else {
         toast.error(res?.message);
       }
@@ -95,9 +95,9 @@ const Addvideosubsubcategory = () => {
             <div className="title">
               <label>Sub Category</label>
               <select
-                name="videoCategoryId"
-                value={formData.videoCategoryId}
-                onChange={(e) => setFormData({ ...formData, videoCategoryId: e.target.value })}
+                name="videoSubCategoryId"
+                value={formData.videoSubCategoryId}
+                onChange={(e) => setFormData({ ...formData, videoSubCategoryId: e.target.value })}
                 required
               >
                 <option value="">Select sub Category</option>
@@ -114,8 +114,8 @@ const Addvideosubsubcategory = () => {
               <input
                 type="text"
                 name="subCategoryName"
-                value={formData.subCategoryName}
-                onChange={(e) => setFormData({ ...formData, subCategoryName: e.target.value })}
+                value={formData.subSubCategoryName}
+                onChange={(e) => setFormData({ ...formData, subSubCategoryName: e.target.value })}
                 placeholder="Enter sub sub category name"
                 required
               />
@@ -126,8 +126,8 @@ const Addvideosubsubcategory = () => {
               <input
                 type="text"
                 name="shortDescription"
-                value={formData.SubCategoryShortDescription}
-                onChange={(e) => setFormData({ ...formData, SubCategoryShortDescription: e.target.value })}
+                value={formData.subSubCategoryShortDescription}
+                onChange={(e) => setFormData({ ...formData, subSubCategoryShortDescription: e.target.value })}
                 placeholder="Enter Short Description"
                 required
               />

@@ -27,10 +27,19 @@ export const ApiUrl = {
   // video Sub Category
   addsubcategory: `${apiBaseUrl}add/sub/category/video/admin`,
   getAllSubcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
-  getsubAllcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
+  getsubAllcategoryByid: `${apiBaseUrl}get/video/sub/category/admin`,
   getsubcategory: `${apiBaseUrl}get/all/video/associated/sub/category/admin`,
   updatesubcategory: `${apiBaseUrl}update/video/sub/category/admin`,
   deletesubcategory: `${apiBaseUrl}delete/video/sub/category/admin`,
+
+
+  // video subSub Category
+  addssububcategory: `${apiBaseUrl}add/sub/sub/category/video/admin`,
+  getAllsubSubcategory: `${apiBaseUrl}get/video/sub/sub/by/id/category/admin`,
+  getsubsubAllcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
+  getsubsubcategory: `${apiBaseUrl}get/all/video/associated/sub/category/admin`,
+  updatesubsubcategory: `${apiBaseUrl}update/video/sub/category/admin`,
+  deletesubsubcategory: `${apiBaseUrl}delete/video/sub/category/admin`,
 
   // video
   addVideo: `${apiBaseUrl}post/add/video/admin`,
