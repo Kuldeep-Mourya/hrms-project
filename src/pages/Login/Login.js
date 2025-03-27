@@ -76,7 +76,6 @@ const Login = () => {
           <div className="login-left">
             <div>
               <h1>Guru ji</h1>
-              <p>The most popular peer to peer lending at SEA</p>
             </div>
           </div>
           <div className="login-right">
