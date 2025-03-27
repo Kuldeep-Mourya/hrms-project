@@ -93,7 +93,7 @@ const AddHomeVideo = () => {
                 type="file"
                 id="uploadedfile"
                 name="uploadedfile"
-                accept="video/*" // Change accept to video/*
+                accept="image/*" // Change accept to video/*
                 style={{ display: "none" }}
                 onChange={handleFileChange}
               />
