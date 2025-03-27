@@ -16,7 +16,6 @@ const AddHomeVideo = () => {
     videoName: "",
     videoLink: "",
     videoDescription: "",
-    CTALink: "", // Added CTALink to the initial state
     uploadedfile: null,
   });
 
@@ -26,7 +25,7 @@ const AddHomeVideo = () => {
     if (file) {
       const reader = new FileReader();
       reader.onload = () => {
-        setPreview(reader.result); // Preview the uploaded file
+        setPreview(reader.result); 
       };
       reader.readAsDataURL(file);
 
@@ -47,7 +46,6 @@ const AddHomeVideo = () => {
     formDataToSend.append("videoName", formData.videoName);
     formDataToSend.append("videoLink", formData.videoLink);
     formDataToSend.append("videoDescription", formData.videoDescription);
-    formDataToSend.append("CTALink", formData.CTALink); // Send CTALink
     formDataToSend.append("uploadedfile", formData.uploadedfile);
 
     for (let pair of formDataToSend.entries()) {
@@ -123,6 +121,7 @@ const AddHomeVideo = () => {
                 onChange={(e) => setFormData({ ...formData, videoType: e.target.value })}
                 required
               >
+                <option value="">Select Type</option>
                 <option value="Top">Top</option>
                 <option value="Trending">Trending</option>
                 <option value="Latest">Latest</option>
@@ -152,31 +151,18 @@ const AddHomeVideo = () => {
             </div>
 
             <div className="title">
-              <label>Video Description</label>
+              <label>Short Description</label>
               <input
                 type="text"
                 name="videoDescription"
                 value={formData.videoDescription}
                 onChange={(e) => setFormData({ ...formData, videoDescription: e.target.value })}
-                placeholder="Video Description"
+                placeholder="Short Description"
                 required
               />
             </div>
           </div>
-          <div className="top_class">
-            <div className="title">
-              <label>CTA Link</label>
-              <input
-                type="text"
-                name="CTALink"
-                value={formData.CTALink}
-                onChange={(e) => setFormData({ ...formData, CTALink: e.target.value })}
-                placeholder="Enter CTALink"
-                required
-              />
-            </div>
-            <div className="title"></div>
-          </div>
+          
           <div className="btn-add-new">
             <button disabled={isLoading}>
               {isLoading ? 'Adding...' : 'Add Now'}
