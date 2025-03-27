@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import TitleChanger from '../../TitleChanger/TitleChanger';
-import BreadCrumb from '../../components/Breadcrumb/index';
+import TitleChanger from "../../TitleChanger/TitleChanger";
+import BreadCrumb from "../../components/Breadcrumb/index";
 import { FaCamera } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { APIRequest, APIRequestWithFile, ApiUrl } from "../../utils/api";
@@ -14,11 +14,11 @@ const Addebook = () => {
   const [formData, setFormData] = useState({
     bookCategoryId: "",
     bookName: "",
-    bookLink: null, 
+    bookLink: null,
     bookDescription: "",
     uploadedfile: null,
   });
-  const [fileLink, setFileLink] = useState(null); 
+  const [fileLink, setFileLink] = useState(null);
 
   useEffect(() => {
     GetAllData();
@@ -29,13 +29,17 @@ const Addebook = () => {
       url: ApiUrl?.getBookCategory,
       method: "get",
     };
-    APIRequest(config, (res) => {
-      if (!res?.error) {
-        setData(res?.data); 
+    APIRequest(
+      config,
+      (res) => {
+        if (!res?.error) {
+          setData(res?.data);
+        }
+      },
+      (err) => {
+        toast.error("Failed to fetch categories");
       }
-    }, (err) => {
-      toast.error("Failed to fetch categories");
-    });
+    );
   };
 
   const handleFileChange = (e) => {
@@ -90,7 +94,7 @@ const Addebook = () => {
       return;
     }
 
-    console.log("Form Data:", formData);  // Log the form data to ensure files are there
+    console.log("Form Data:", formData); // Log the form data to ensure files are there
 
     const formDataToSubmit = new FormData();
     formDataToSubmit.append("bookCategoryId", formData.bookCategoryId);
@@ -152,11 +156,13 @@ const Addebook = () => {
                 required
               >
                 <option value="">Select Category</option>
-                {getData && getData.length > 0 && getData.map((category) => (
-                  <option key={category._id} value={category._id}>
-                    {category.title}
-                  </option>
-                ))}
+                {getData &&
+                  getData.length > 0 &&
+                  getData.map((category) => (
+                    <option key={category._id} value={category._id}>
+                      {category.title}
+                    </option>
+                  ))}
               </select>
             </div>
             <div className="title">
@@ -184,51 +190,68 @@ const Addebook = () => {
           </div>
 
           {/* Image Upload Section */}
-          <div  >
-              <div >
-               <label>Book Image</label>
-                <input
-                  type="file"
-                  name="uploadedfile"
-                  accept="image/*"
-                  style={{ display: "block" }} // Ensure visibility
-                  onChange={handleFileChange}
-                />
-              </div>
-              {preview && (
-                <img
-                  src={preview}
-                  alt="Preview"
-                  style={{
-                    width: "150px",
-                    height: "100px",
-                    borderRadius: "8px",
-                    position: "absolute",
-                    left: "55%",
-                  }}
-                />
-              )}
+          <div>
+            <div
+              style={{
+                display: "flex",
+                margin: "15px",
+                padding: "10px",
+                gap: "40px",
+              }}
+            >
+              <label>Book Image </label>
+              <input
+                type="file"
+                name="uploadedfile"
+                accept="image/*"
+                style={{ display: "block" }} // Ensure visibility
+                onChange={handleFileChange}
+              />
             </div>
+            {preview && (
+              <img
+                src={preview}
+                alt="Preview"
+                style={{
+                  width: "150px",
+                  height: "100px",
+                  borderRadius: "8px",
+                  position: "absolute",
+                  left: "55%",
+                }}
+              />
+            )}
+          </div>
 
           {/* Book File Upload Section */}
-          <div >
-                <label>Book Link</label>
-                <input
-                  type="file"
-                  id="bookLink"
-                  name="bookLink"
-                  style={{ display: 'block', width: '100%', height: '46px' }}
-                  onChange={handleBookLinkChange}
-                  required
-                />
-              </div>
-              {fileLink && (
-                <div style={{ marginTop: "10px" }}>
-                  <strong>Selected File: </strong>
-                  <span>{fileLink}</span>
-                </div>
-              )}
-          
+          <div
+            style={{
+              display: "flex",
+              margin: "15px",
+              padding: "10px",
+              gap: "30px",
+            }}
+          >
+            <label>Upload E-Book </label>
+            <input
+              type="file"
+              id="bookLink"
+              name="bookLink"
+              style={{
+                display: "block",
+                width: "100%",
+                height: "46px",
+              }}
+              onChange={handleBookLinkChange}
+              required
+            />
+          </div>
+          {fileLink && (
+            <div style={{ marginTop: "10px" }}>
+              <strong>Selected File: </strong>
+              <span>{fileLink}</span>
+            </div>
+          )}
 
           {/* Submit Button */}
           <div className="btn-add-new">
