@@ -1,7 +1,7 @@
 import axios from "axios";
 import ClearSession from "./ClearSession";
 
-export const BASEURL = "https://guruji.bhadaapp.com";
+export const BASEURL = "http://127.0.0.1:8000/";
 
 const apiBaseUrl = `${BASEURL}/api/`;
 
@@ -9,94 +9,17 @@ const apiBaseUrl = `${BASEURL}/api/`;
 
 export const ApiUrl = {
   //Auth
-  login: `${apiBaseUrl}user/login`,
-  forgotPassword: `${apiBaseUrl}user/forgot`,
-  resetPassword: `${apiBaseUrl}user/reset`,
-  getProile: `${apiBaseUrl}user/get/details`,
+  login: `${apiBaseUrl}users/login`,
+  forgotPassword: `${apiBaseUrl}users/forgot`,
+  resetPassword: `${apiBaseUrl}users/reset`,
+  getProile: `${apiBaseUrl}users/get/details`,
+  getRegisterUser: `${apiBaseUrl}users/get/all`,
+ 
 
-  getRegisterUser: `${apiBaseUrl}user/get/all`,
-
-  getHomeUserCount: `${apiBaseUrl}user/count`,
-
- // video Category
-  addcategory: `${apiBaseUrl}add/category/video/admin`,
-  getcategory: `${apiBaseUrl}get/video/category/admin`,
-  updatecategory: `${apiBaseUrl}update/video/category/admin`,
-  deletecategory: `${apiBaseUrl}delete/video/category/admin`,
-
-  // video Sub Category
-  addsubcategory: `${apiBaseUrl}add/sub/category/video/admin`,
-  getAllSubcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
-  getsubAllcategoryByid: `${apiBaseUrl}get/video/sub/category/admin`,
-  getsubcategory: `${apiBaseUrl}get/all/video/associated/sub/category/admin`,
-  updatesubcategory: `${apiBaseUrl}update/video/sub/category/admin`,
-  deletesubcategory: `${apiBaseUrl}delete/video/sub/category/admin`,
-
-
-  // video subSub Category
-  addssububcategory: `${apiBaseUrl}add/sub/sub/category/video/admin`,
-  getAllsubSubcategory: `${apiBaseUrl}get/video/sub/sub/by/id/category/admin`,
-  getsubsubAllcategory: `${apiBaseUrl}get/video/sub/by/id/category/admin`,
-  getsubsubcategory: `${apiBaseUrl}get/all/video/associated/sub/category/admin`,
-  updatesubsubcategory: `${apiBaseUrl}update/video/sub/category/admin`,
-  deletesubsubcategory: `${apiBaseUrl}delete/video/sub/category/admin`,
-
-  // video
-  addVideo: `${apiBaseUrl}post/add/video/admin`,
-  getVideo: `${apiBaseUrl}get/all/video/admin`,
-  updateVideo: `${apiBaseUrl}update/video/admin`,
-  DeleteVideo: `${apiBaseUrl}delete/video/admin`,
-
-  //Event
-  addEvent: `${apiBaseUrl}event/admin`,
-  getEvent: `${apiBaseUrl}get/all/event`,
-  deleteEvent: `${apiBaseUrl}delete/event/admin`,
-  updateEvent: `${apiBaseUrl}update/event/admin`,
-
-  //E-book-Category
-  addBookCategory: `${apiBaseUrl}add/book/category/admin`,
-  getBookCategory: `${apiBaseUrl}get/all/book/category/admin`,
-  deleteBookCategory: `${apiBaseUrl}delete/category/book/admin`,
-  updateBookCategory: `${apiBaseUrl}update/book/category/admin`,
-
-
-  //E-book-SubCategory
-  addBookSubCategory: `${apiBaseUrl}add/book/subcategory/admin`,
-  getBookSubCategory: `${apiBaseUrl}get/all/subcategory`,
-  deleteSubBookCategory: `${apiBaseUrl}delete/subcategory/admin`,
-  updateSubBookCategory: `${apiBaseUrl}update/subcategory/admin`,
-
-  //E-book
-  addBook: `${apiBaseUrl}add/book/admin`,
-  getBook: `${apiBaseUrl}get/book/by/id/admin`,
-  getBookBYID: `${apiBaseUrl}get/book/by/id/admin`,
-  getBookBYCategory: `${apiBaseUrl}get/all/book/with/category`,  
-  deleteBook: `${apiBaseUrl}delete/book/admin`,
-  updateBook: `${apiBaseUrl}update/event/admin`,
-
-  //Banner
-  addBanner: `${apiBaseUrl}add/banner/admin`,
-  getBanner: `${apiBaseUrl}get/all/banner/admin`,
-  getBannerBYID: `${apiBaseUrl}get/banner/by/id/admin`,
-  deleteBanner: `${apiBaseUrl}delete/banner/admin`,
-  updateBanner: `${apiBaseUrl}update/banner/admin`,
-
-  //Help Section
-  addHelp: `${apiBaseUrl}post/help`,
-  getHelp: `${apiBaseUrl}get/help/details`, 
-
-
-  addHomeVideo: `${apiBaseUrl}post/add/video/home/admin`,
-  getHomeVideo: `${apiBaseUrl}get/all/video/home/admin`,
-  getHomeVideoID: `${apiBaseUrl}get/video/by/video/type/home/admin`,
-  deleteHomeVideo: `${apiBaseUrl}delete/video/home/admin`,
-  updateHomeVideo: `${apiBaseUrl}update/video/home/admin`,
-
-
-  addNotification: `${apiBaseUrl}post/add/notification/admin`,
-  getNotification: `${apiBaseUrl}get/all/notification/admin`,
-  deleteNotification: `${apiBaseUrl}delete/notification/admin`,
-  updateNotification: `${apiBaseUrl}update/notification/admin`,
+  getattendence: `${apiBaseUrl}attendence/list`,
+  addattendence: `${apiBaseUrl}attendence/add`,
+  updateattendence: `${apiBaseUrl}attendence/view`,
+  deleteattendence: `${apiBaseUrl}attendence/delete`,
 
 };
 

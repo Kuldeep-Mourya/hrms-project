@@ -28,7 +28,7 @@ const Sidebar = () => {
   return (
     <div className="sidebar">
       <div className="first-section">
-        <h1>GuruJi</h1>
+        <h1>HRMS</h1>
       </div>
       <div className="sec-section">
         <ul className="dashboard">

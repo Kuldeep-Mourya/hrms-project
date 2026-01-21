@@ -24,7 +24,7 @@ const style = {
 };
 
 
-const EBookManagement = () => {
+const AttendenceManagement = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [id, setId] = useState("");
@@ -35,17 +35,19 @@ const EBookManagement = () => {
   const [imagePreview, setImagePreview] = useState(null);
   const [data, setData] = useState([]);
   const [formData, setFormData] = useState({
-    categoryName: "",
-    shortDescription: "",
-    uploadedfile: "",
+    title: "",
+    CTAText: "",
+    CTALink: "",
+    uploadedfile1: "",
   });
 
   const limit = 10;
 
+  
   // Fetch video categories
   const GetAllData = () => {
     setIsLoading(true);
-    const config = { url: ApiUrl?.getVideo, method: "get" };
+    const config = { url: ApiUrl?.getBanner, method: "get" };
     APIRequest(config, (res) => {
       if (!res?.error) {
         setData(res?.data);
@@ -64,7 +66,7 @@ const EBookManagement = () => {
   // Delete a category
   const Delete = (id) => {
     setIsLoading(true);
-    const config = { url: `${ApiUrl?.DeleteVideo}?id=${id}`, method: "delete" };
+    const config = { url: `${ApiUrl?.deleteBanner}?id=${id}`, method: "delete" };
     APIRequest(config, (res) => {
       if (!res?.error) {
         toast.success(res?.message);
@@ -86,8 +88,9 @@ const EBookManagement = () => {
     setId(item._id);
     setEditData(item);
     setFormData({
-      categoryName: item.categoryName,
-      shortDescription: item.shortDescription,
+      title: item.title,
+      CTAText: item.CTAText,
+      CTALink: item.CTALink,
       uploadedfile: item.uploadedfile,
     });
   };
@@ -96,7 +99,7 @@ const EBookManagement = () => {
   const Update = (e) => {
     e.preventDefault();
     setIsLoading(true);
-    const config = { url: `${ApiUrl?.updateVideo}?id=${id}`, method: "PUT", body: formData };
+    const config = { url: `${ApiUrl?.updateBanner}?id=${id}`, method: "PUT", body: formData };
     APIRequestWithFile(config, (res) => {
       if (!res?.error) {
         toast.success(res?.message);
@@ -141,22 +144,23 @@ const EBookManagement = () => {
 
   // Filter categories based on search query
   const filteredData = data.filter((category) =>
-    category.categoryName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    category.shortDescription.toLowerCase().includes(searchQuery.toLowerCase())
+    category.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    category.CTAText.toLowerCase().includes(searchQuery.toLowerCase())
+    
   );
 
   // Fetch data on page change
   useEffect(() => {
-    //GetAllData();
+    GetAllData();
   }, [currentPage]);
 
   return (
     <>
-      <TitleChanger title="E-Book" />
-      <BreadCrumb pageTitle="E-Book" />
+      <TitleChanger title="Banner Management" />
+      <BreadCrumb pageTitle="Banner Management" />
       <div className="head">
-        <Link to="/app/Add-EEbook">
-          <button className="add-button">Add E-Book</button>
+        <Link to="/app/add-banner">
+          <button className="add-button">Add Banner</button>
         </Link>
         <div className="input_info">
           <IoIosSearch />
@@ -173,11 +177,10 @@ const EBookManagement = () => {
           <thead>
             <tr>
               <th>Sr No</th>
-              <th>Category Name</th>
-              <th>Short Discription</th>
+              <th>Title</th>
+              <th>CTAText</th>
+              <th>CTALink</th>
               <th>Thumbnail</th>
-              <th>Number of Subcategories</th>
-              <th>Number of Videos</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -185,17 +188,17 @@ const EBookManagement = () => {
             {filteredData?.map((category, index) => (
               <tr key={category._id}>
                 <td>{index + 1}</td>
-                <td>{category.categoryName || "N/A"}</td>
-                <td>{category.shortDescription || "N/A"}</td>
+                <td>{category.title || "N/A"}</td>
+                <td>{category.CTAText || "N/A"}</td>
+                <td>{category.CTALink || "N/A"}</td>
                 <td>
                   <img
-                    src={category.uploadedfile || "/images/default-thumbnail.png"}
+                    src={category.uploadedfile1 || "/images/default-thumbnail.png"}
                     alt="thumbnail"
                     style={{ width: "50px", height: "50px", objectFit: "cover" }}
                   />
                 </td>
-                <td>{category.subcategoryCount || "0"}</td>
-                <td>{category.videoCount || "0"}</td>
+               
                 <td>
                   <div className="actions">
                     <button className="edit" onClick={() => handleEditOpen(category)}>
@@ -285,4 +288,4 @@ const EBookManagement = () => {
   );
 };
 
-export default EBookManagement;
+export default AttendenceManagement;

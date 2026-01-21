@@ -28,28 +28,9 @@ const Dashboard = () => {
     );
   };
 
-  const GetDashboardCOunt = () => {
-    const config = {
-      url: ApiUrl?.getHomeUserCount,
-      method: "get",
-    };
-    APIRequest(
-      config,
-      (res) => {
-        if (!res?.error) {
-          setCount(res?.data);
-         
-        } 
-      },
-      (err) => {
-      }
-    );
-  };
-
-
   useEffect(() => {
     GetDetails();
-    GetDashboardCOunt();
+   
     }, []);
 
   return (

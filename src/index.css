@@ -1206,5 +1206,89 @@ footer .head h6 {
   flex-direction: column;
   width: 100%;
 }
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-header {
+  text-align: center;
+  font-weight: 600;
+  padding: 8px;
+}
+
+.calendar-cell {
+  height: 120px;
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+.calendar-cell.today {
+  background: #d1e7dd;
+  border: 2px solid #198754;
+}
+
+.mark-btn {
+  margin-top: 10px;
+  background: #198754;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  background: #fff;
+  width: 320px;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.modal-header span {
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-no {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.btn-yes {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 6px;
+}
 
 

@@ -11,10 +11,7 @@ const Login = () => {
     password: "",
   });
 
-  // const loginAuth = () => {
-  //         sessionStorage.setItem("data", JSON.stringify("token"));
-  //         navigate("/app/ds");
-  // }
+  
   const loginAuth = () => {
     setIsLoading(true);
     let config = {
@@ -75,7 +72,7 @@ const Login = () => {
         <div className="login-page">
           <div className="login-left">
             <div>
-              <h1>Guru ji</h1>
+              <h1>HRMS</h1>
             </div>
           </div>
           <div className="login-right">
